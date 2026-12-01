@@ -205,6 +205,8 @@ jupyter lab ch23_ppo.ipynb</code></pre><p>也可以下载后直接用 VS Code �
 </code></pre>
 <p><strong><code>lec-10.txt</code> L171</strong>："PPO with clipping is a heuristic approximation to PPO with KL"：剪裁是对 KL 约束的一个简单近似。它简单、稳、好调，成了 2017 年以后最常用的强化学习算法：机器人运控（Isaac Gym 里的腿足机器人）、LLM 的 RLHF（InstructGPT）都用它。</p>
 <p><strong>一句话</strong>：PPO 把比率剪在 [0.8, 1.2]，改得对但改过头时梯度为 0，改错方向时照样拉回；一批数据可以放心跑好几个 epoch。</p>
+<p><img alt="一批数据能用几次：普通策略梯度走 1 步，PPO 跑好几个 epoch" src="../figures/23-ppo-reuse.png" />
+<em>图 23-1 · 同一批数据：普通策略梯度只走 1 步，PPO 跑好几个 epoch</em></p>
 <h3 id="ppo-r-a-0-a-0">动画演示：PPO 目标随比率 r 的形状：A &gt; 0 和 A &lt; 0 两张图</h3>
 <p><img alt="从 TRPO 到 PPO" src="../animations/l23-ppo.gif" /></p>
 <p>可交互版：<a href="../animations/l23-ppo.html">animations/l23-ppo.html</a>（要能点按钮、拖滑块，需要用本地服务打开，见 <a href="../animations/index.html">animations/README.md</a>"跑起来看"）。</p>

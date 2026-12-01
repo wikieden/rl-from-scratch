@@ -139,6 +139,8 @@ jupyter lab ch01_agent_environment.ipynb</code></pre><p>也可以下载后直接
 <p><strong>注意下标</strong>：奖励是做完动作<strong>之后</strong>才拿到的，所以第 0 步动作换来的奖励记作 <span class="arithmatex">\(R_1\)</span>，不是 <span class="arithmatex">\(R_0\)</span>。书的脚注 4（L3605–L3608）说：写成 <span class="arithmatex">\(R_{t+1}\)</span> 是为了强调"下一个奖励和下一个状态是一起决定的"；也有书写成 <span class="arithmatex">\(R_t\)</span>，两种写法都常见，读论文时留意一下。</p>
 <p><strong>小狗第一轮</strong>：<span class="arithmatex">\(S_0\)</span> = 主人举手，<span class="arithmatex">\(A_0\)</span> = 坐下，<span class="arithmatex">\(R_1 = 1\)</span>（一块零食），<span class="arithmatex">\(S_1\)</span> = 主人放下手。</p>
 <p><strong>一句话</strong>：智能体看状态、做动作，环境回一个奖励和新状态；串起来就是轨迹，奖励的下标比动作大 1。</p>
+<p><img alt="智能体看状态、做动作；环境回一个奖励和新状态" src="../figures/01-agent-environment-loop.png" />
+<em>图 1-1 · 智能体与环境一来一回：动作过去，奖励和新状态回来；串起来就是轨迹</em></p>
 <h3 id="2026-11-13">第二步：和"有标准答案"的学习比：没人告诉你正确动作（2026-11-13）</h3>
 <p><strong>监督学习 supervised learning</strong> 是你在 Transformer 那本讲义里见过的学法：每道题都配好<strong>标准答案</strong>（标签 label），模型做错了，直接告诉它"应该是这个"。比如翻译模型，每句英文都配着正确的德文。</p>
 <p><strong>强化学习</strong> 不一样：</p>

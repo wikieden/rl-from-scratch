@@ -263,6 +263,8 @@ jupyter lab ch24_wrap_up.ipynb</code></pre><p>也可以下载后直接用 VS Cod
 </tbody>
 </table>
 <p><strong>一句话</strong>：GRPO 不训练评委，同一道题答 G 遍，用组内平均分当 baseline、组内标准差归一化；全对或全错的题没有学习信号。</p>
+<p><img alt="GRPO：同一道题答几遍，组内互相比" src="../figures/24-wrap-up-grpo.png" />
+<em>图 24-1 · GRPO 三道题的组内奖励和优势：一半对一半错有信号，全对全错没有</em></p>
 <h3 id="kl-2026-11-13">第四步：别跑太远：参考模型的 KL 正则；接下来做什么（2026-11-13）</h3>
 <p><strong>问题</strong>（<code>lec-14.txt</code> L266–L272）：只追奖励，模型可能学会"钻空子"：输出一些奖励模型给高分、但不是正常语言的东西（L268–L271："avoid producing 'nonsense text'""avoids 'exploiting' imperfect reward models"）。</p>
 <p><strong>办法：参考模型正则 reference model regularization</strong>：留一份训练前的模型 <span class="arithmatex">\(\pi_{ref}\)</span> 不动，在目标里减去新模型和它的 KL 散度（第 23 章第三步）：</p>

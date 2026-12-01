@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">4 × 4 网格：价值迭代几轮就停，评估随机策略要算一百多轮</text>
+<text x="16.0" y="330.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">纵轴是这一轮价值的最大变化（对数）。价值迭代每格挑最好的方向，第 4 轮后不再变；评估随机策略误差每轮只缩一点。</text>
+<line x1="110.0" y1="251.2" x2="730.0" y2="251.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="255.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">1e-6</text>
+<line x1="110.0" y1="193.8" x2="730.0" y2="193.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="197.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">1e-4</text>
+<line x1="110.0" y1="136.2" x2="730.0" y2="136.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="140.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">1e-2</text>
+<line x1="110.0" y1="78.8" x2="730.0" y2="78.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="82.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">1</text>
+<line x1="110.0" y1="50.0" x2="110.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="110.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="213.3" y1="50.0" x2="213.3" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="213.3" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">20</text>
+<line x1="316.7" y1="50.0" x2="316.7" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="316.7" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">40</text>
+<line x1="420.0" y1="50.0" x2="420.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="420.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">60</text>
+<line x1="523.3" y1="50.0" x2="523.3" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="523.3" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">80</text>
+<line x1="626.7" y1="50.0" x2="626.7" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="626.7" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">100</text>
+<line x1="730.0" y1="50.0" x2="730.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="730.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">120</text>
+<line x1="110.0" y1="280.0" x2="730.0" y2="280.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="110.0" y1="50.0" x2="110.0" y2="280.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="420.0" y="312.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">第几轮</text>
+<text transform="translate(70.0,165.0) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">本轮最大变化（对数）</text>
+<polyline points="115.2,78.8 120.3,78.8 125.5,78.8 130.7,79.1 135.8,79.6 141.0,80.1 146.2,80.7 151.3,81.4 156.5,82.0 161.7,82.7 166.8,83.3 172.0,84.0 177.2,84.7 182.3,85.4 187.5,86.1 192.7,86.7 197.8,87.4 203.0,88.1 208.2,88.8 213.3,89.5 218.5,90.1 223.7,90.8 228.8,91.5 234.0,92.2 239.2,92.9 244.3,93.6 249.5,94.2 254.7,94.9 259.8,95.6 265.0,96.3 270.2,97.0 275.3,97.7 280.5,98.3 285.7,99.0 290.8,99.7 296.0,100.4 301.2,101.1 306.3,101.7 311.5,102.4 316.7,103.1 321.8,103.8 327.0,104.5 332.2,105.2 337.3,105.8 342.5,106.5 347.7,107.2 352.8,107.9 358.0,108.6 363.2,109.3 368.3,109.9 373.5,110.6 378.7,111.3 383.8,112.0 389.0,112.7 394.2,113.4 399.3,114.0 404.5,114.7 409.7,115.4 414.8,116.1 420.0,116.8 425.2,117.4 430.3,118.1 435.5,118.8 440.7,119.5 445.8,120.2 451.0,120.9 456.2,121.5 461.3,122.2 466.5,122.9 471.7,123.6 476.8,124.3 482.0,125.0 487.2,125.6 492.3,126.3 497.5,127.0 502.7,127.7 507.8,128.4 513.0,129.1 518.2,129.7 523.3,130.4 528.5,131.1 533.7,131.8 538.8,132.5 544.0,133.1 549.2,133.8 554.3,134.5 559.5,135.2 564.7,135.9 569.8,136.6 575.0,137.2 580.2,137.9 585.3,138.6 590.5,139.3 595.7,140.0 600.8,140.7 606.0,141.3 611.2,142.0 616.3,142.7 621.5,143.4 626.7,144.1 631.8,144.7 637.0,145.4 642.2,146.1 647.3,146.8 652.5,147.5 657.7,148.2 662.8,148.8 668.0,149.5 673.2,150.2 678.3,150.9 683.5,151.6 688.7,152.3 693.8,152.9 699.0,153.6 704.2,154.3 709.3,155.0 714.5,155.7 719.7,156.4 724.8,157.0 730.0,157.7" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<polyline points="115.2,78.8 120.3,78.8 125.5,78.8 130.7,280.0 135.8,280.0 141.0,280.0 146.2,280.0 151.3,280.0 156.5,280.0 161.7,280.0 166.8,280.0 172.0,280.0 177.2,280.0 182.3,280.0 187.5,280.0 192.7,280.0 197.8,280.0 203.0,280.0 208.2,280.0 213.3,280.0 218.5,280.0 223.7,280.0 228.8,280.0 234.0,280.0 239.2,280.0 244.3,280.0 249.5,280.0 254.7,280.0 259.8,280.0 265.0,280.0 270.2,280.0 275.3,280.0 280.5,280.0 285.7,280.0 290.8,280.0 296.0,280.0 301.2,280.0 306.3,280.0 311.5,280.0 316.7,280.0 321.8,280.0 327.0,280.0 332.2,280.0 337.3,280.0 342.5,280.0 347.7,280.0 352.8,280.0 358.0,280.0 363.2,280.0 368.3,280.0 373.5,280.0 378.7,280.0 383.8,280.0 389.0,280.0 394.2,280.0 399.3,280.0 404.5,280.0 409.7,280.0 414.8,280.0 420.0,280.0 425.2,280.0 430.3,280.0 435.5,280.0 440.7,280.0 445.8,280.0 451.0,280.0 456.2,280.0 461.3,280.0 466.5,280.0 471.7,280.0 476.8,280.0 482.0,280.0 487.2,280.0 492.3,280.0 497.5,280.0 502.7,280.0 507.8,280.0 513.0,280.0 518.2,280.0 523.3,280.0 528.5,280.0 533.7,280.0 538.8,280.0 544.0,280.0 549.2,280.0 554.3,280.0 559.5,280.0 564.7,280.0 569.8,280.0 575.0,280.0 580.2,280.0 585.3,280.0 590.5,280.0 595.7,280.0 600.8,280.0 606.0,280.0 611.2,280.0 616.3,280.0 621.5,280.0 626.7,280.0 631.8,280.0 637.0,280.0 642.2,280.0 647.3,280.0 652.5,280.0 657.7,280.0 662.8,280.0 668.0,280.0 673.2,280.0 678.3,280.0 683.5,280.0 688.7,280.0 693.8,280.0 699.0,280.0 704.2,280.0 709.3,280.0 714.5,280.0 719.7,280.0 724.8,280.0 730.0,280.0" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="115.2" cy="78.8" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="120.3" cy="78.8" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="125.5" cy="78.8" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="130.7" cy="280.0" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="135.8" cy="280.0" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="141.0" cy="280.0" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<line x1="560.0" y1="76.0" x2="582.0" y2="76.0" stroke="#16a34a" stroke-width="2.5"/>
+<text x="588.0" y="80.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">价值迭代（取 max）</text>
+<line x1="560.0" y1="94.0" x2="582.0" y2="94.0" stroke="#ea580c" stroke-width="2.5"/>
+<text x="588.0" y="98.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">策略评估（按 π 平均）</text>
+</svg>

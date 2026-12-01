@@ -252,6 +252,8 @@ jupyter lab ch17_function_approx.ipynb</code></pre><p>也可以下载后直接�
 <p><strong>泛化的好处</strong>：假如有一局只经过了 D、E，表格版只会更新 D、E；线性版更新的是 <span class="arithmatex">\(w_1, w_2\)</span>，A、B、C 的估计也跟着动了。</p>
 <p><strong>用 TD 目标会怎样：半梯度</strong>（L13905–L13930）：把目标 <span class="arithmatex">\(U_t\)</span> 换成第 15 章的 <span class="arithmatex">\(R + \gamma\hat v(S', \mathbf w)\)</span>，就是<strong>半梯度 TD(0) semi-gradient TD</strong>。"半"是因为目标里也有 <span class="arithmatex">\(\mathbf w\)</span>，但求梯度时<strong>假装它是常数、不对它求导</strong>。这样做更快，但不再是严格的梯度下降，有时会不稳定。第 18 章的"目标网络"就是为了让这个"假装常数"真的变成常数。</p>
 <p><strong>一句话</strong>：随机游走上 2 个参数的直线就学准了 5 个状态；目标换成 TD 叫半梯度，目标里的 <span class="arithmatex">\(\mathbf w\)</span> 不求导，快但可能不稳。</p>
+<p><img alt="两个参数的直线，学会五个状态的价值" src="../figures/17-function-approx-linear.png" />
+<em>图 17-1 · 两个参数的线性函数学到的五个状态价值和真值</em></p>
 <h3 id="_2">动画演示：梯度下降一步步滑到谷底；直线拟合五个状态</h3>
 <p><img alt="函数近似与梯度下降" src="../animations/l17-function-approx.gif" /></p>
 <p>可交互版：<a href="../animations/l17-function-approx.html">animations/l17-function-approx.html</a>（要能点按钮、拖滑块，需要用本地服务打开，见 <a href="../animations/index.html">animations/README.md</a>"跑起来看"）。</p>

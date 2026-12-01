@@ -124,6 +124,8 @@ jupyter lab ch07_value.ipynb</code></pre><p>也可以下载后直接用 VS Code 
 <p><strong>读这两个数</strong>：高电比低电值钱，大约多 2。为什么？低电时有 30% 搜索风险（被罚 −3），而且充电要花一步拿 0。</p>
 <p><strong>大小怎么理解</strong>：第 3 章说每步 +1 的回报是 <span class="arithmatex">\(\frac{1}{1-0.9} = 10\)</span>。高电时平均每步拿将近 1.6 左右，乘上"看 10 步"，就是 16 上下。数量级对得上。</p>
 <p><strong>一句话</strong>：不知道公式时，从 s 出发多跑几次、把折扣回报取平均，就估出了 <span class="arithmatex">\(v_\pi(s)\)</span>。</p>
+<p><img alt="多跑几次取平均：从高电、低电出发的折扣回报 → vπ" src="../figures/07-value-mc.png" />
+<em>图 7-1 · 从高电、低电出发跑 n 次取平均，估计逐渐贴近真值 15.828、13.869</em></p>
 <h3 id="q_pis-a-a-2026-11-13">第三步：动作价值 <span class="arithmatex">\(q_\pi(s, a)\)</span>：先做 a，再按 π 走（2026-11-13）</h3>
 <p><strong>问题</strong>：机器人低电时，"充电"和"搜索"哪个更好？<span class="arithmatex">\(v_\pi\)</span> 回答不了：它是按策略掷骰子以后的平均，混在一起了。</p>
 <p><strong>动作价值 action-value</strong>（式 3.13，L4266–L4278）：</p>

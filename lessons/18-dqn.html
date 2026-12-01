@@ -173,6 +173,8 @@ jupyter lab ch18_dqn.ipynb</code></pre><p>也可以下载后直接用 VS Code �
 <p>完全对上。往左的 Q 都比往右小（比如第 4 格往左 0.81 &lt; 往右 1.0），贪心策略就是一直往右。</p>
 <p><strong>真正的 DQN</strong>（论文 2013 年）用同样的结构，只是网络换成看游戏画面的卷积网络，在 Atari 游戏上第一次让一个算法直接从像素学会玩几十个游戏。CS 285 HW3 的第一部分就是写这个（先在 CartPole、LunarLander 上，再到 Atari MsPacman）。</p>
 <p><strong>一句话</strong>：DQN = ε-greedy 采样 + 回放缓冲区 + 目标网络 + 回归 loss；走廊上学到的 Q 和理论 <span class="arithmatex">\(0.9^{k-1}\)</span> 完全一致。</p>
+<p><img alt="走廊上的 DQN：学到的 Q(s, 右) 和理论值 γ^(4−s) 一致" src="../figures/18-dqn-corridor.png" />
+<em>图 18-1 · 走廊上 DQN 学到的 Q 值和理论值 0.9^(4−s)</em></p>
 <h3 id="_2">动画演示：经验回放随机抽一批；目标网络隔一阵才对齐</h3>
 <p><img alt="DQN" src="../animations/l18-dqn.gif" /></p>
 <p>可交互版：<a href="../animations/l18-dqn.html">animations/l18-dqn.html</a>（要能点按钮、拖滑块，需要用本地服务打开，见 <a href="../animations/index.html">animations/README.md</a>"跑起来看"）。</p>

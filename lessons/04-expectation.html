@@ -158,6 +158,8 @@ jupyter lab ch04_expectation.ipynb</code></pre><p>也可以下载后直接用 VS
 <p>次数少时会偏（100 次那组偏低），次数越多越接近真正的期望 3。这叫<strong>大数定律 law of large numbers</strong>。</p>
 <p><strong>这对强化学习极其重要</strong>：智能体不知道环境的概率，但它能<strong>一遍遍去试</strong>，把试出来的结果取平均，就估计出了期望。第 7 章估价值、第 14 章蒙特卡洛方法，用的都是这个办法。</p>
 <p><strong>一句话</strong>：不知道概率时，多试几次取平均，平均值会越来越接近期望。</p>
+<p><img alt="多试几次，平均值靠近期望：30% 得 10 分、70% 得 0 分" src="../figures/04-expectation-mean.png" />
+<em>图 4-1 · 三次独立试验的样本平均，试到几百次都贴近期望 3</em></p>
 <h3 id="2026-11-13_2">第四步：条件概率：竖线"在……条件下"（2026-11-13）</h3>
 <p>强化学习里的概率几乎都带一根竖线，比如第 5 章的 <span class="arithmatex">\(p(s' \mid s, a)\)</span>。</p>
 <p><strong>条件概率</strong>：<span class="arithmatex">\(\Pr(X = x \mid Y = y)\)</span> 读作"<strong>在 Y = y 的条件下</strong>，X = x 的概率"。竖线右边是<strong>已经知道的情况</strong>，左边是<strong>要猜的结果</strong>。</p>

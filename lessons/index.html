@@ -72,7 +72,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <h1 id="_1">从零学强化学习 · 讲义目录</h1>
 <blockquote>
 <p>在线阅读：<a href="https://wikieden.github.io/rl-from-scratch/">https://wikieden.github.io/rl-from-scratch/</a> · 全部讲义书：<a href="https://wikieden.github.io/ai-books/">https://wikieden.github.io/ai-books/</a><br />
-24 章 · 33 个动画（GIF + 可交互页面）· 42 张复习卡片 · 覆盖 Sutton &amp; Barto 第 2–6、9、13 章与 CS 285 第 4–10、14 讲的主线</p>
+24 章 · 33 个动画（GIF + 可交互页面）· 24 张静态图 · 42 张复习卡片 · 覆盖 Sutton &amp; Barto 第 2–6、9、13 章与 CS 285 第 4–10、14 讲的主线</p>
 </blockquote>
 <h2 id="_2">这本书讲什么</h2>
 <p>从"小狗看到主人举手、坐下、拿到零食"讲起，一步步走到今天训练机器人和大语言模型用的 PPO、GRPO：回报和折扣、马尔可夫决策过程、价值函数和 Bellman 方程、动态规划、蒙特卡洛和时序差分、Q-learning、DQN、策略梯度、Actor-Critic 与 GAE、TRPO / PPO，最后接到 LLM 训练里的 GRPO。</p>
@@ -86,6 +86,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <li><strong>一次一小步</strong>：每个概念按"白话类比 → 公式（每个符号说清楚怎么读）→ 小数字亲手算一遍"讲，算例都能在纸上验证，而且全部用代码核对过（测试 22 个，全部通过）。</li>
 <li><strong>几个例子贯穿全书</strong>：训练小狗（第 1 章）、扫地机器人（第 5–9 章，书里的回收机器人）、书上的 5×5 和 4×4 网格世界（第 8–12 章，数字和图 3.2、3.5、4.1 一模一样）、随机游走 A–E（第 14–15、17 章）、悬崖行走（第 16 章）、走廊（第 18 章）、两台老虎机（第 13、20–21 章）。</li>
 <li><strong>每章至少一个动画</strong>（9 章配了第二个）：关键原理做成可交互页面，▶ 播放、→ 单步、↺ 从头开始，有滑块的可以拖动参数看结果怎么变；GIF 版直接嵌在正文里。</li>
+<li><strong>关键步骤配静态图</strong>：24 张图嵌在讲解里（图 N-1），数字都从 <code>solutions/chapter-code/</code> 的模块里算出来：回报与折扣、样本平均、机器人 MDP、5×5 网格的 vπ 和 v*、4×4 网格的评估与价值迭代、老虎机的 ε、MC 和 TD 的比赛、悬崖路线、线性近似、DQN 的 Q 值、最大化偏差、REINFORCE、baseline 的方差、GAE 权重、GRPO 的组内优势等。</li>
 <li><strong>对照原文</strong>：讲到教材和 slides 的地方都标了本地文本的行号（如 S&amp;B L4309–L4344），每章末尾的延伸阅读精确到章节、式号和行号。</li>
 <li><strong>术语不设门槛</strong>：缩写第一次出现就给英文全称并逐词解释（如 TD = Temporal Difference：时间上的 / 差分），全书缩写见 <a href="../lessons/appendix-glossary.html">缩写与术语表</a>。</li>
 <li><strong>每章都有代码对照</strong>：附录最后一节把本章的数字用 NumPy / PyTorch 跑一遍（Mac 上不需要 GPU），配测试核对和讲义一致，顺带讲代码里才看得到的坑（下标差 1、<code>1 − 0.7</code> 不等于 0.3、<code>torch.no_grad()</code>、<code>(1 − done)</code>……）；只算讲过的例子，不提前给练习答案。代码在 <code>solutions/chapter-code/</code>。每章还配了一个 Jupyter notebook（<code>solutions/chapter-code/notebooks/</code>），讲解和代码放在一起，一格一格边读边跑。</li>

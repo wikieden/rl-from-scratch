@@ -158,6 +158,8 @@ jupyter lab ch12_value_iteration.ipynb</code></pre><p>也可以下载后直接�
 </tbody>
 </table>
 <p><strong>一句话</strong>：价值迭代每轮每格"挑最好的方向"，4×4 网格 4 轮就停在 <span class="arithmatex">\(v_*\)</span>；最后再贪心一次读出策略。</p>
+<p><img alt="4 × 4 网格：价值迭代几轮就停，评估随机策略要算一百多轮" src="../figures/12-value-iteration-converge.png" />
+<em>图 12-1 · 4 × 4 网格上价值迭代和策略评估每轮的最大变化</em></p>
 <h3 id="dp2026-11-13">第三步：不必每轮扫遍所有格子：异步 DP（2026-11-13）</h3>
 <p><strong>问题</strong>：到现在为止每一轮都要把<strong>所有</strong>状态更新一遍（叫一次 sweep，"扫一遍"）。双陆棋有 <span class="arithmatex">\(10^{20}\)</span> 个状态，扫一遍都要上千年（L6324–L6327）。</p>
 <p><strong>异步 DP asynchronous DP</strong>（§4.5，L6316–L6371）：不按"一轮一轮"来，<strong>想更新哪个状态就更新哪个</strong>，用的是其他状态当前的值（像第 10 章第四步的原地更新）。只要每个状态都<strong>还会被更新到</strong>，就仍然收敛。</p>

@@ -175,6 +175,8 @@ jupyter lab ch21_baseline.ipynb</code></pre><p>也可以下载后直接用 VS Co
 </table>
 <p>平均都在 0.25 附近（真实梯度），方差从 27.85 降到 0.25，<strong>小了 100 多倍</strong>。</p>
 <p><strong>一句话</strong>：把 G 换成 G − b（比平常好多少），好的推高、差的压低；老虎机上方差从 27.85 降到 0.25，平均不变。</p>
+<p><img alt="减掉 baseline：梯度的平均几乎不变，方差从 27.85 降到 0.25" src="../figures/21-baseline-variance.png" />
+<em>图 21-1 · b = 0 和 b = 10.5 时单样本梯度估计的分布</em></p>
 <h3 id="baseline-2026-11-13">第三步：减掉 baseline 为什么不会把梯度弄错（2026-11-13）</h3>
 <p><strong>疑问</strong>（L104："but… are we allowed to do that??"）：随便减一个数，梯度不就变了吗？</p>
 <p><strong>关键：减掉的那一项，平均下来是 0</strong>（L109："subtracting a baseline is unbiased in expectation!"）。</p>

@@ -247,6 +247,8 @@ jupyter lab ch22_actor_critic_gae.ipynb</code></pre><p>也可以下载后直接�
 </table>
 <p>λ = 1 那一行和 MC 那一行<strong>完全一样</strong>，验证了上面的公式。λ = 0 时第 0 步的优势只有 0.04（评委觉得这一步没什么），λ = 1 时是 0.31（最后赢了，功劳也分给第 0 步）。</p>
 <p><strong>一句话</strong>：GAE = 把后面的 δ 按 <span class="arithmatex">\((\gamma\lambda)^l\)</span> 加权求和；λ = 0 是一步 TD（稳但偏），λ = 1 是 MC（无偏但抖），常用 0.95。</p>
+<p><img alt="GAE：把后面的 TD 误差按 (γλ)ˡ 加权求和" src="../figures/22-actor-critic-gae-gae.png" />
+<em>图 22-1 · γ = 0.99 时 λ = 0.9、0.95、0.99 的 GAE 权重</em></p>
 <h3 id="actor-critic2026-11-13">第四步：实践中的 actor-critic：一批数据、两个网络（2026-11-13）</h3>
 <p><strong>CS 285 第 6 讲 Part 4（L121–L139）把实际能用的版本叫"on-policy actor-critic，也就是真正能用的策略梯度"</strong>：</p>
 <pre><code>循环：

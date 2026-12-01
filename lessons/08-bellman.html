@@ -200,6 +200,8 @@ jupyter lab ch08_bellman.ipynb</code></pre><p>也可以下载后直接用 VS Cod
 </ol>
 <p><strong>验证一下 A 格的方程</strong>：A 格任何动作都 +10 到 A'（A' 的价值 −1.3）：<span class="arithmatex">\(v(A) = 10 + 0.9 \times (-1.3) = 8.83 \approx 8.8\)</span> ✓（格子里的数四舍五入到一位小数，所以只差一点点）。</p>
 <p><strong>一句话</strong>：网格的 25 个价值是 25 个方程的解；A 格 8.8 小于 10，因为被传到容易撞墙的 A'。</p>
+<p><img alt="5 × 5 网格、随机乱走、γ = 0.9：25 个 Bellman 方程的解" src="../figures/08-bellman-grid.png" />
+<em>图 8-1 · 5 × 5 网格随机乱走时 25 个格子的价值</em></p>
 <h3 id="_2">动画演示：网格上每格的价值 = 四个邻居的平均（打折）+ 奖励</h3>
 <p><img alt="Bellman 期望方程" src="../animations/l08-bellman.gif" /></p>
 <p>可交互版：<a href="../animations/l08-bellman.html">animations/l08-bellman.html</a>（要能点按钮、拖滑块，需要用本地服务打开，见 <a href="../animations/index.html">animations/README.md</a>"跑起来看"）。</p>

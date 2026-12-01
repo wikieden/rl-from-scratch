@@ -3,7 +3,7 @@
 **在线阅读：<https://wikieden.github.io/rl-from-scratch/>** · [讲义目录](https://wikieden.github.io/rl-from-scratch/lessons/index.html) · [全部动画](https://wikieden.github.io/rl-from-scratch/animations/index.html) · [复习卡片](https://wikieden.github.io/rl-from-scratch/review.html) · [全部讲义书](https://wikieden.github.io/ai-books/)
 
 > 在线阅读：<https://wikieden.github.io/rl-from-scratch/> · 全部讲义书：<https://wikieden.github.io/ai-books/>
-> 24 章 · 33 个动画（GIF + 可交互页面）· 42 张复习卡片 · 覆盖 Sutton & Barto 第 2–6、9、13 章与 CS 285 第 4–10、14 讲的主线
+> 24 章 · 33 个动画（GIF + 可交互页面）· 24 张静态图 · 42 张复习卡片 · 覆盖 Sutton & Barto 第 2–6、9、13 章与 CS 285 第 4–10、14 讲的主线
 
 ## 这本书讲什么
 
@@ -18,6 +18,7 @@
 - **一次一小步**：每个概念按"白话类比 → 公式（每个符号说清楚怎么读）→ 小数字亲手算一遍"讲，算例都能在纸上验证，而且全部用代码核对过（测试 22 个，全部通过）。
 - **几个例子贯穿全书**：训练小狗（第 1 章）、扫地机器人（第 5–9 章，书里的回收机器人）、书上的 5×5 和 4×4 网格世界（第 8–12 章，数字和图 3.2、3.5、4.1 一模一样）、随机游走 A–E（第 14–15、17 章）、悬崖行走（第 16 章）、走廊（第 18 章）、两台老虎机（第 13、20–21 章）。
 - **每章至少一个动画**（9 章配了第二个）：关键原理做成可交互页面，▶ 播放、→ 单步、↺ 从头开始，有滑块的可以拖动参数看结果怎么变；GIF 版直接嵌在正文里。
+- **关键步骤配静态图**：24 张图嵌在讲解里（图 N-1），数字都从 `solutions/chapter-code/` 的模块里算出来：回报与折扣、样本平均、机器人 MDP、5×5 网格的 vπ 和 v*、4×4 网格的评估与价值迭代、老虎机的 ε、MC 和 TD 的比赛、悬崖路线、线性近似、DQN 的 Q 值、最大化偏差、REINFORCE、baseline 的方差、GAE 权重、GRPO 的组内优势等。
 - **对照原文**：讲到教材和 slides 的地方都标了本地文本的行号（如 S&B L4309–L4344），每章末尾的延伸阅读精确到章节、式号和行号。
 - **术语不设门槛**：缩写第一次出现就给英文全称并逐词解释（如 TD = Temporal Difference：时间上的 / 差分），全书缩写见 [缩写与术语表](https://wikieden.github.io/rl-from-scratch/lessons/appendix-glossary.html)。
 - **每章都有代码对照**：附录最后一节把本章的数字用 NumPy / PyTorch 跑一遍（Mac 上不需要 GPU），配测试核对和讲义一致，顺带讲代码里才看得到的坑（下标差 1、`1 − 0.7` 不等于 0.3、`torch.no_grad()`、`(1 − done)`……）；只算讲过的例子，不提前给练习答案。代码在 `solutions/chapter-code/`。每章还配了一个 Jupyter notebook（`solutions/chapter-code/notebooks/`），讲解和代码放在一起，一格一格边读边跑。

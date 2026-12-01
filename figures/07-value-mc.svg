@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">多跑几次取平均：从高电、低电出发的折扣回报 → vπ</text>
+<text x="16.0" y="330.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">γ = 0.9，按第 6 章的策略走 100 步算折扣回报，跑 n 次取平均。虚线是解方程得到的真值 15.828、13.869（第 8 章）。</text>
+<line x1="110.0" y1="254.4" x2="730.0" y2="254.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="258.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">13</text>
+<line x1="110.0" y1="203.3" x2="730.0" y2="203.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="207.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">14</text>
+<line x1="110.0" y1="152.2" x2="730.0" y2="152.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="156.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">15</text>
+<line x1="110.0" y1="101.1" x2="730.0" y2="101.1" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="105.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">16</text>
+<line x1="110.0" y1="50.0" x2="730.0" y2="50.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="54.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">17</text>
+<line x1="110.0" y1="50.0" x2="110.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="110.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">5</text>
+<line x1="181.7" y1="50.0" x2="181.7" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="181.7" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10</text>
+<line x1="348.3" y1="50.0" x2="348.3" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="348.3" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">50</text>
+<line x1="420.0" y1="50.0" x2="420.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="420.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">100</text>
+<line x1="586.5" y1="50.0" x2="586.5" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="586.5" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">500</text>
+<line x1="730.0" y1="50.0" x2="730.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="730.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">2000</text>
+<line x1="110.0" y1="280.0" x2="730.0" y2="280.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="110.0" y1="50.0" x2="110.0" y2="280.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="420.0" y="312.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">跑了几次（对数）</text>
+<text transform="translate(70.0,165.0) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">平均折扣回报</text>
+<polyline points="110.0,69.2 181.7,81.6 253.5,119.2 348.3,111.0 420.0,112.4 491.7,114.8 586.5,107.8 658.3,109.2 730.0,109.5" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="110.0" cy="69.2" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="181.7" cy="81.6" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="253.5" cy="119.2" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="348.3" cy="111.0" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="420.0" cy="112.4" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="491.7" cy="114.8" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="586.5" cy="107.8" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="658.3" cy="109.2" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="730.0" cy="109.5" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<line x1="110.0" y1="109.9" x2="730.0" y2="109.9" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="736.0" y="113.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="start" font-weight="bold">v(高电) = 15.828</text>
+<polyline points="110.0,200.0 181.7,215.3 253.5,242.6 348.3,227.0 420.0,221.7 491.7,218.6 586.5,211.1 658.3,210.7 730.0,208.8" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="110.0" cy="200.0" r="4" fill="#ea580c" stroke="#ea580c" stroke-width="0.5"/>
+<circle cx="181.7" cy="215.3" r="4" fill="#ea580c" stroke="#ea580c" stroke-width="0.5"/>
+<circle cx="253.5" cy="242.6" r="4" fill="#ea580c" stroke="#ea580c" stroke-width="0.5"/>
+<circle cx="348.3" cy="227.0" r="4" fill="#ea580c" stroke="#ea580c" stroke-width="0.5"/>
+<circle cx="420.0" cy="221.7" r="4" fill="#ea580c" stroke="#ea580c" stroke-width="0.5"/>
+<circle cx="491.7" cy="218.6" r="4" fill="#ea580c" stroke="#ea580c" stroke-width="0.5"/>
+<circle cx="586.5" cy="211.1" r="4" fill="#ea580c" stroke="#ea580c" stroke-width="0.5"/>
+<circle cx="658.3" cy="210.7" r="4" fill="#ea580c" stroke="#ea580c" stroke-width="0.5"/>
+<circle cx="730.0" cy="208.8" r="4" fill="#ea580c" stroke="#ea580c" stroke-width="0.5"/>
+<line x1="110.0" y1="210.0" x2="730.0" y2="210.0" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="736.0" y="214.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#ea580c" text-anchor="start" font-weight="bold">v(低电) = 13.869</text>
+</svg>

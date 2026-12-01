@@ -156,6 +156,8 @@ jupyter lab ch02_return.ipynb</code></pre><p>也可以下载后直接用 VS Code
 </table>
 <p>最后一行：走到最后一步之后，后面什么都没有，所以 <span class="arithmatex">\(G_T = 0\)</span>。</p>
 <p><strong>一句话</strong>：<span class="arithmatex">\(G_t\)</span> 是"从第 t 步往后"的奖励总和，起点是 <span class="arithmatex">\(R_{t+1}\)</span>，到最后一步 <span class="arithmatex">\(T\)</span> 为止。</p>
+<p><img alt="小狗玩 4 步：回报 Gₜ 是“从下一步加到最后”的奖励总和" src="../figures/02-return-returns.png" />
+<em>图 2-1 · 小狗 4 步的奖励 1, 0, 1, 0 和每一步的回报 G₀ … G₄</em></p>
 <h3 id="2026-11-13_1">第三步：一局一局玩：分幕任务和终止状态（2026-11-13）</h3>
 <p><strong>一局</strong> 在书里叫 <strong>episode（幕，也常译作回合）</strong>（L3990–L3992）：一盘棋、一次走迷宫、一局游戏。一局结束时进入一个特殊的<strong>终止状态 terminal state</strong>，然后重置，开始下一局。</p>
 <p><strong>分幕任务 episodic task</strong>：能自然切成一局一局的任务。</p>

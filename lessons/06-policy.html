@@ -218,6 +218,8 @@ jupyter lab ch06_policy.ipynb</code></pre><p>也可以下载后直接用 VS Code
 <p><strong><span class="arithmatex">\(\mathbb{E}_\pi\)</span> 的下标 π</strong> 就是在提醒：这个期望是"<strong>按策略 π 行事</strong>"时的平均，换一份策略，结果就变了。</p>
 <p><strong>这只是一步</strong>：1.9 和 0.4 只是"下一步"拿多少。低电时充电当下拿 0，但充满电以后能继续搜索拿 2。要把<strong>以后所有步</strong>都算进来，就是第 7 章的"价值"。</p>
 <p><strong>一句话</strong>：一步的平均奖励 = 先按 π 选动作、再按 p 给结果，两层加权；<span class="arithmatex">\(\mathbb{E}_\pi\)</span> 表示"按 π 行事时的平均"。</p>
+<p><img alt="策略 π(a | s)：每个状态下各动作选几成" src="../figures/06-policy-policy.png" />
+<em>图 6-1 · 第 6 章的策略在两个状态下各动作的比例，以及一步平均奖励</em></p>
 <h3 id="2026-11-13_3">第四步：强化学习算法的三个部分（2026-11-13）</h3>
 <p>现在有了四样东西：状态、动作、奖励、策略。CS 285 第 4 讲（<code>lec-04.txt</code> L105–L110）把所有强化学习算法都画成同一个循环：</p>
 <pre><code>① 生成样本：按现在的策略 π 去环境里跑，收集轨迹

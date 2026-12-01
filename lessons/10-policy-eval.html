@@ -166,6 +166,8 @@ jupyter lab ch10_policy_eval.ipynb</code></pre><p>也可以下载后直接用 VS
 </ol>
 <p><strong>什么时候停</strong>（算法框 L5533–L5552）：记下这一轮所有格子里<strong>变化最大</strong>的那个数 Δ（希腊字母 delta，"变化量"），Δ 小于一个很小的阈值 θ 就停。</p>
 <p><strong>一句话</strong>：反复套方程，误差每轮都缩小，最后停在真正的 <span class="arithmatex">\(v_\pi\)</span>；变化小于 θ 就收工。</p>
+<p><img alt="4 × 4 网格的策略评估：终点的 0 一轮一轮往外渗" src="../figures/10-policy-eval-sweeps.png" />
+<em>图 10-1 · 4 × 4 网格策略评估第 1、3、10 轮和收敛后的价值</em></p>
 <h3 id="vs-2026-11-13">第四步：两种写法：两张表 vs 一张表（原地更新）（2026-11-13）</h3>
 <p><strong>两张表</strong>：第二步的做法：算第 k+1 轮时，右边<strong>全部</strong>用第 k 轮的旧值，新值写到另一张表里，一轮算完再整体替换。</p>
 <p><strong>一张表（原地更新 in place）</strong>（L5516–L5525）：只用一张表，算好一格<strong>马上覆盖</strong>；后面的格子算的时候，用到的邻居可能已经是<strong>这一轮的新值</strong>。</p>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">走廊上的 DQN：学到的 Q(s, 右) 和理论值 γ^(4−s) 一致</text>
+<text x="16.0" y="330.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">6 格走廊，走到最右拿 +1 结束，γ = 0.9。ε-greedy 采样 + 回放缓冲区 + 目标网络，训练 3000 步后的 Q 值。</text>
+<line x1="110.0" y1="280.0" x2="730.0" y2="280.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="284.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0</text>
+<line x1="110.0" y1="227.7" x2="730.0" y2="227.7" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="231.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.25</text>
+<line x1="110.0" y1="175.5" x2="730.0" y2="175.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="179.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.5</text>
+<line x1="110.0" y1="123.2" x2="730.0" y2="123.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="127.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.75</text>
+<line x1="110.0" y1="70.9" x2="730.0" y2="70.9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="74.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">1</text>
+<line x1="172.0" y1="50.0" x2="172.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="172.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="296.0" y1="50.0" x2="296.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="296.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">1</text>
+<line x1="420.0" y1="50.0" x2="420.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="420.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">2</text>
+<line x1="544.0" y1="50.0" x2="544.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="544.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">3</text>
+<line x1="668.0" y1="50.0" x2="668.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="668.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">4</text>
+<line x1="110.0" y1="280.0" x2="730.0" y2="280.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="110.0" y1="50.0" x2="110.0" y2="280.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="420.0" y="312.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">格子 s</text>
+<text transform="translate(70.0,165.0) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">Q</text>
+<rect x="132.3" y="156.5" width="37.2" height="123.5" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="172.0" y="142.8" width="37.2" height="137.2" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<line x1="169.2" y1="142.8" x2="213.2" y2="142.8" stroke="#dc2626" stroke-width="2.4"/>
+<rect x="256.3" y="156.5" width="37.2" height="123.5" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="296.0" y="127.6" width="37.2" height="152.4" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<line x1="293.2" y1="127.6" x2="337.2" y2="127.6" stroke="#dc2626" stroke-width="2.4"/>
+<rect x="380.3" y="142.8" width="37.2" height="137.2" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="420.0" y="110.6" width="37.2" height="169.4" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<line x1="417.2" y1="110.6" x2="461.2" y2="110.6" stroke="#dc2626" stroke-width="2.4"/>
+<rect x="504.3" y="127.6" width="37.2" height="152.4" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="544.0" y="91.8" width="37.2" height="188.2" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<line x1="541.2" y1="91.8" x2="585.2" y2="91.8" stroke="#dc2626" stroke-width="2.4"/>
+<rect x="628.3" y="110.6" width="37.2" height="169.4" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="668.0" y="70.9" width="37.2" height="209.1" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<line x1="665.2" y1="70.9" x2="709.2" y2="70.9" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="150.0" y1="76.0" x2="172.0" y2="76.0" stroke="#2563eb" stroke-width="2.5"/>
+<text x="178.0" y="80.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">学到的 Q(s, 右)</text>
+<line x1="150.0" y1="94.0" x2="172.0" y2="94.0" stroke="#6b7280" stroke-width="2.5"/>
+<text x="178.0" y="98.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">学到的 Q(s, 左)</text>
+<line x1="150.0" y1="112.0" x2="172.0" y2="112.0" stroke="#dc2626" stroke-width="2.5"/>
+<text x="178.0" y="116.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">理论 0.9^(4−s)</text>
+</svg>

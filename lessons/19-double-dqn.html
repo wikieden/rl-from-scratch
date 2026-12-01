@@ -152,6 +152,8 @@ jupyter lab ch19_double_dqn.ipynb</code></pre><p>也可以下载后直接用 VS 
 <p><strong>Double Q-learning</strong>（式 6.10，L10108）：表格版每一步随机选一组来更新，比如更新 <span class="arithmatex">\(Q_1\)</span> 时：</p>
 <div class="arithmatex">\[Q_1(S, A) \leftarrow Q_1(S, A) + \alpha\big[R + \gamma\, Q_2\big(S', \arg\max_a Q_1(S', a)\big) - Q_1(S, A)\big]\]</div>
 <p><strong>一句话</strong>：同一组估计既挑又打分才会偏高；一组挑、另一组打分，噪声不相关，偏差就消失了（Double learning）。</p>
+<p><img alt="动作越多，“估计的最大值”偏得越高；一组挑、一组打分就不偏" src="../figures/19-double-dqn-bias.png" />
+<em>图 19-1 · 动作个数从 1 到 10 时，单估计和双估计算出的“最大值”</em></p>
 <h3 id="double-dqn2026-11-13">第四步：Double DQN：现成的两个网络（2026-11-13）</h3>
 <p><strong>DQN 里本来就有两个网络</strong>（第 18 章）：主网络 θ 和目标网络 <span class="arithmatex">\(\theta^-\)</span>。不用再加新网络，直接分工（<code>lec-08.txt</code> L121–L123，"Double Q-learning in practice"）：</p>
 <table>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">减掉 baseline：梯度的平均几乎不变，方差从 27.85 降到 0.25</text>
+<text x="16.0" y="330.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">两台机器奖励都在 10 左右。每个样本是 (G − b) ∇log π 的一维。b = 0 时样本在 ±5 两头跳；b = 10.5 时挤在 0 附近。</text>
+<line x1="110.0" y1="280.0" x2="730.0" y2="280.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="284.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0%</text>
+<line x1="110.0" y1="165.0" x2="730.0" y2="165.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="169.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">50%</text>
+<line x1="110.0" y1="50.0" x2="730.0" y2="50.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="54.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">100%</text>
+<line x1="110.0" y1="50.0" x2="110.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="110.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">-8</text>
+<line x1="265.0" y1="50.0" x2="265.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="265.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">-4</text>
+<line x1="420.0" y1="50.0" x2="420.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="420.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="575.0" y1="50.0" x2="575.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="575.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">4</text>
+<line x1="730.0" y1="50.0" x2="730.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="730.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">8</text>
+<line x1="110.0" y1="280.0" x2="730.0" y2="280.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="110.0" y1="50.0" x2="110.0" y2="280.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="420.0" y="312.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">单个样本的梯度估计</text>
+<text transform="translate(70.0,165.0) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">占比</text>
+<rect x="148.8" y="280.0" width="9.2" height="0.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="158.4" y="279.9" width="9.2" height="0.1" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="168.1" y="279.4" width="9.2" height="0.6" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="177.8" y="278.1" width="9.2" height="1.9" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="187.5" y="275.3" width="9.2" height="4.7" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="197.2" y="269.3" width="9.2" height="10.7" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="206.9" y="262.3" width="9.2" height="17.7" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="216.6" y="258.3" width="9.2" height="21.7" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="226.2" y="258.3" width="9.2" height="21.7" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="235.9" y="263.2" width="9.2" height="16.8" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="245.6" y="269.2" width="9.2" height="10.8" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="255.3" y="275.1" width="9.2" height="4.9" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="265.0" y="278.0" width="9.2" height="2.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="274.7" y="279.5" width="9.2" height="0.5" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="284.4" y="279.8" width="9.2" height="0.2" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="294.1" y="280.0" width="9.2" height="0.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="545.9" y="280.0" width="9.2" height="0.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="555.6" y="280.0" width="9.2" height="0.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="565.3" y="279.9" width="9.2" height="0.1" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="575.0" y="279.3" width="9.2" height="0.7" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="584.7" y="278.2" width="9.2" height="1.8" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="594.4" y="275.2" width="9.2" height="4.8" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="604.1" y="269.9" width="9.2" height="10.1" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="613.8" y="262.8" width="9.2" height="17.2" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="623.4" y="257.7" width="9.2" height="22.3" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="633.1" y="258.2" width="9.2" height="21.8" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="642.8" y="262.0" width="9.2" height="18.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="652.5" y="269.2" width="9.2" height="10.8" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="662.2" y="274.8" width="9.2" height="5.2" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="671.9" y="278.0" width="9.2" height="2.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="681.6" y="279.4" width="9.2" height="0.6" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="691.2" y="279.9" width="9.2" height="0.1" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="700.9" y="280.0" width="9.2" height="0.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="342.5" y="280.0" width="9.2" height="0.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="352.2" y="279.9" width="9.2" height="0.1" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="361.9" y="279.8" width="9.2" height="0.2" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="371.6" y="278.7" width="9.2" height="1.3" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="381.2" y="276.3" width="9.2" height="3.7" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="390.9" y="270.5" width="9.2" height="9.5" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="400.6" y="259.2" width="9.2" height="20.8" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="410.3" y="245.1" width="9.2" height="34.9" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="420.0" y="235.9" width="9.2" height="44.1" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="429.7" y="236.6" width="9.2" height="43.4" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="439.4" y="245.2" width="9.2" height="34.8" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="449.1" y="258.3" width="9.2" height="21.7" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="458.8" y="269.9" width="9.2" height="10.1" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="468.4" y="276.0" width="9.2" height="4.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="478.1" y="278.9" width="9.2" height="1.1" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="487.8" y="279.7" width="9.2" height="0.3" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<rect x="497.5" y="280.0" width="9.2" height="0.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.7"/>
+<line x1="560.0" y1="76.0" x2="582.0" y2="76.0" stroke="#ea580c" stroke-width="2.5"/>
+<text x="588.0" y="80.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">b = 0：平均 0.286，方差 27.85</text>
+<line x1="560.0" y1="94.0" x2="582.0" y2="94.0" stroke="#2563eb" stroke-width="2.5"/>
+<text x="588.0" y="98.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">b = 10.5：平均 0.254，方差 0.25</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">智能体看状态、做动作；环境回一个奖励和新状态</text>
+<text x="16.0" y="320.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">一圈就是一步。串起来是轨迹 S₀, A₀, R₁, S₁, A₁, R₂, …：奖励在动作之后才来，所以下标比动作大 1。</text>
+<rect x="100.0" y="80.0" width="200.0" height="80.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="200.0" y="116.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">智能体 agent</text>
+<text x="200.0" y="136.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">学习、做决定的一方</text>
+<rect x="600.0" y="80.0" width="200.0" height="80.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="700.0" y="116.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">环境 environment</text>
+<text x="700.0" y="136.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">智能体改不了的一切</text>
+<line x1="300.0" y1="100.0" x2="600.0" y2="100.0" stroke="#2563eb" stroke-width="1.6"/>
+<polygon points="600.0,100.0 592.1,104.2 592.1,95.8" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="424.5" y="83.5" width="51.0" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="450.0" y="95.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="normal">动作 Aₜ</text>
+<line x1="600.0" y1="140.0" x2="300.0" y2="140.0" stroke="#16a34a" stroke-width="1.6"/>
+<polygon points="300.0,140.0 307.9,135.8 307.9,144.2" fill="#16a34a" stroke="#16a34a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="378.1" y="123.5" width="143.7" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="450.0" y="135.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#16a34a" text-anchor="middle" font-weight="normal">奖励 Rₜ₊₁、新状态 Sₜ₊₁</text>
+<rect x="130.0" y="220.0" width="58.0" height="40.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="159.0" y="245.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">S₀</text>
+<rect x="196.0" y="220.0" width="58.0" height="40.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="225.0" y="245.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">A₀</text>
+<rect x="262.0" y="220.0" width="58.0" height="40.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="291.0" y="245.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">R₁</text>
+<rect x="328.0" y="220.0" width="58.0" height="40.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="357.0" y="245.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">S₁</text>
+<rect x="394.0" y="220.0" width="58.0" height="40.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="423.0" y="245.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">A₁</text>
+<rect x="460.0" y="220.0" width="58.0" height="40.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="489.0" y="245.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">R₂</text>
+<rect x="526.0" y="220.0" width="58.0" height="40.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="555.0" y="245.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">S₂</text>
+<rect x="592.0" y="220.0" width="58.0" height="40.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="621.0" y="245.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">A₂</text>
+<rect x="658.0" y="220.0" width="58.0" height="40.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="687.0" y="245.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">R₃</text>
+<rect x="724.0" y="220.0" width="58.0" height="40.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="753.0" y="245.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">…</text>
+<text x="120.0" y="245.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="bold">轨迹</text>
+<line x1="250.0" y1="286.0" x2="272.0" y2="286.0" stroke="#16a34a" stroke-width="2.5"/>
+<text x="278.0" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">状态</text>
+<line x1="360.0" y1="286.0" x2="382.0" y2="286.0" stroke="#2563eb" stroke-width="2.5"/>
+<text x="388.0" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">动作</text>
+<line x1="470.0" y1="286.0" x2="492.0" y2="286.0" stroke="#ea580c" stroke-width="2.5"/>
+<text x="498.0" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">奖励</text>
+</svg>

@@ -181,6 +181,8 @@ jupyter lab ch03_discount.ipynb</code></pre><p>也可以下载后直接用 VS Co
 <p>越加越接近 10，但永远不会超过。</p>
 <p><strong>一个好用的直觉</strong>：<span class="arithmatex">\(\frac{1}{1-\gamma}\)</span> 大致是智能体"看多远"。γ = 0.9 大约看 10 步，γ = 0.99 大约看 100 步。</p>
 <p><strong>一句话</strong>：只要 γ &lt; 1、奖励有上限，无穷多项也加得出有限的数；每步 +1 时总数是 <span class="arithmatex">\(\frac{1}{1-\gamma}\)</span>。</p>
+<p><img alt="折扣 γᵏ：往后第 k 步的奖励打几折" src="../figures/03-discount-gamma.png" />
+<em>图 3-1 · γ = 0.6、0.9、0.99 时往后第 k 步的权重 γᵏ</em></p>
 <h3 id="g_t-r_t1-gamma-g_t12026-11-13">第四步：倒着算：<span class="arithmatex">\(G_t = R_{t+1} + \gamma G_{t+1}\)</span>（2026-11-13）</h3>
 <p><strong>这是全书最重要的一个式子之一</strong>（式 3.9，L4053–L4078）：</p>
 <div class="arithmatex">\[G_t = R_{t+1} + \gamma G_{t+1}\]</div>

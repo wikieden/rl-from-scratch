@@ -208,6 +208,8 @@ jupyter lab ch20_policy_gradient.ipynb</code></pre><p>也可以下载后直接�
 <li><strong>方差很大</strong>：注意上面"抽到差机器也被推高"：两台机器奖励都是正的，<strong>不管选哪个都会被推高</strong>，只是好的推得多一点。信号被淹没在噪声里，学得慢。下一章专门解决这个问题。</li>
 </ol>
 <p><strong>一句话</strong>：REINFORCE = 抽一个动作，θ 沿 <span class="arithmatex">\(G\,\nabla\log\pi\)</span> 走一步；手算一步 π 从 0.5 到 0.55，500 步到 0.99；缺点是要等终局、方差大。</p>
+<p><img alt="REINFORCE 在两台老虎机上：好机器的概率一路升到 0.99" src="../figures/20-policy-gradient-reinforce.png" />
+<em>图 20-1 · REINFORCE 在两台老虎机上，好机器的概率随步数上升</em></p>
 <h3 id="_2">动画演示：好结果把概率推高，坏结果把概率压低</h3>
 <p><img alt="策略梯度" src="../animations/l20-policy-gradient.gif" /></p>
 <p>可交互版：<a href="../animations/l20-policy-gradient.html">animations/l20-policy-gradient.html</a>（要能点按钮、拖滑块，需要用本地服务打开，见 <a href="../animations/index.html">animations/README.md</a>"跑起来看"）。</p>

@@ -232,6 +232,8 @@ jupyter lab ch14_monte_carlo.ipynb</code></pre><p>也可以下载后直接用 VS
 </table>
 <p><strong>RMS 误差</strong>（五个误差平方 → 平均 → 开根号）只有 0.0084。不知道任何概率，只靠玩，就估得很准。</p>
 <p><strong>一句话</strong>：first-visit MC 每局每个状态只记第一次之后的回报，用增量公式更新平均；1000 局后误差不到 0.01。</p>
+<p><img alt="随机游走 A–E：first-visit MC 玩得越多，估计越贴近真值" src="../figures/14-monte-carlo-walk.png" />
+<em>图 14-1 · first-visit MC 玩 1、10、100、1000 局后的估计和真值</em></p>
 <h3 id="mc-mc-2026-11-13">第四步：常数步长 MC，以及 MC 的毛病：要等一局结束（2026-11-13）</h3>
 <p><strong>常数步长版</strong>（式 6.1，L8634–L8649）：把 <span class="arithmatex">\(\frac{1}{N(s)}\)</span> 换成固定的 α（第 13 章第四步）：</p>
 <div class="arithmatex">\[V(S_t) \leftarrow V(S_t) + \alpha\,\big[\,G_t - V(S_t)\,\big]\]</div>

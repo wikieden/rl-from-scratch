@@ -151,6 +151,8 @@ jupyter lab ch05_mdp.ipynb</code></pre><p>也可以下载后直接用 VS Code �
 </table>
 <p><strong>看懂这张表</strong>：同一个"现在 + 动作"，结果可能不止一种（搜索时电可能掉、可能不掉），每种结果有自己的概率和奖励。这就是环境的<strong>随机性</strong>。</p>
 <p><strong>一句话</strong>：环境 = 一张表：在什么状态、做什么动作，会以多大概率到哪个新状态、拿多少奖励。</p>
+<p><img alt="扫地机器人的 MDP：两个状态、三个动作" src="../figures/05-mdp-robot.png" />
+<em>图 5-1 · 扫地机器人的两个状态、三个动作，以及每条转移的概率和奖励</em></p>
 <h3 id="ps-r-mid-s-a2026-11-13">第二步：把这张表写成一个函数 <span class="arithmatex">\(p(s', r \mid s, a)\)</span>（2026-11-13）</h3>
 <p>书里把上面那张表写成一个函数（式 3.2，L3589–L3590）：</p>
 <div class="arithmatex">\[p(s', r \mid s, a) = \Pr\{S_t = s',\ R_t = r \mid S_{t-1} = s,\ A_{t-1} = a\}\]</div>
