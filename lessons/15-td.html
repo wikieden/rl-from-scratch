@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 15 章 · 时序差分 TD：走一步就更新，拿&quot;下一步的估计&quot;当目标 · 从零学强化学习">
 <meta name="twitter:description" content="能不能不等一局结束就更新价值？&quot;用一个估计去更新另一个估计&quot;靠得住吗？TD 和 MC 谁更好？（《从零学强化学习》第 15 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/15-td.html#article","headline":"第 15 章 · 时序差分 TD：走一步就更新，拿\"下一步的估计\"当目标","url":"https://wikieden.github.io/rl-from-scratch/lessons/15-td.html","description":"能不能不等一局结束就更新价值？\"用一个估计去更新另一个估计\"靠得住吗？TD 和 MC 谁更好？（《从零学强化学习》第 15 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/15-td.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 15 章 · 时序差分 TD：走一步就更新，拿\"下一步的估计\"当目标"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/15-td.html#article","headline":"第 15 章 · 时序差分 TD：走一步就更新，拿\"下一步的估计\"当目标","url":"https://wikieden.github.io/rl-from-scratch/lessons/15-td.html","description":"能不能不等一局结束就更新价值？\"用一个估计去更新另一个估计\"靠得住吗？TD 和 MC 谁更好？（《从零学强化学习》第 15 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/15-td.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 15 章 · 时序差分 TD：走一步就更新，拿\"下一步的估计\"当目标"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 15 章 · 时序差分 TD：走一步就更新，拿&quot;下一步的估计&quot;当目标</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -191,6 +196,24 @@ jupyter lab ch15_td.ipynb</code></pre><p>也可以下载后直接用 VS Code 打
 <p><strong>② 下一局，从 D 走到 E</strong>，奖励 0：</p>
 <div class="arithmatex">\[\delta = 0 + V(E) - V(D) = 0.55 - 0.5 = 0.05,\qquad V(D) \leftarrow 0.5 + 0.1 \times 0.05 = 0.505\]</div>
 <p><strong>看到了吗</strong>：D 这一步自己什么奖励都没拿到，但因为 E 的估计变高了，D 也跟着变高了一点。<strong>好消息从 E 一步步往左"传"</strong>，不用等 D 自己哪天赢一局。</p>
+<p><strong>场景代码</strong>：真写训练代码时，最容易错的是"结束"。下面三条经验，评委都说下一状态值 50：</p>
+<pre><code class="language-python">import torch
+
+gamma = 0.99
+reward = torch.tensor([1.0, 1.0, 1.0])
+v_next = torch.tensor([50.0, 50.0, 50.0])              # 评委对&quot;下一个状态&quot;的估计
+terminated = torch.tensor([0.0, 1.0, 0.0])             # 第 2 条：摔倒了，真的没有以后
+truncated = torch.tensor([0.0, 0.0, 1.0])              # 第 3 条：只是到时间被叫停
+right = reward + gamma * (1 - terminated) * v_next     # 只有真的结束才把&quot;明天&quot;清零
+wrong = reward + gamma * (1 - torch.maximum(terminated, truncated)) * v_next
+print(&quot;对的目标&quot;, right.tolist())
+print(&quot;错的目标&quot;, wrong.tolist())
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">对的目标 [50.5, 1.0, 50.5]
+错的目标 [50.5, 1.0, 1.0]
+</code></pre>
+<p>第 3 条只是时间到了，机器人还站得好好的，以后还能拿分，所以照样要接上 50。把它当成摔倒，评委会以为"站着站着就没分了"，越学越偏。</p>
 <p><strong>一句话</strong>：TD(0) 的目标是"一步奖励 + γ × 下一状态的估计"；方括号是 TD 误差 δ；好消息会一步步往前传。</p>
 <h3 id="bootstrapping2026-11-13">第三步：用估计更新估计：bootstrapping（2026-11-13）</h3>
 <p><strong>疑问</strong>：<span class="arithmatex">\(V(S_{t+1})\)</span> 本身也是个不准的估计，拿它当目标靠得住吗？</p>
@@ -227,6 +250,9 @@ jupyter lab ch15_td.ipynb</code></pre><p>也可以下载后直接用 VS Code 打
 <li>像 DP：用下一状态的估计，<strong>不用等终局</strong>。</li>
 </ul>
 <p><strong>为什么还能收敛</strong>：每一步的目标里都有一个<strong>真实的</strong> <span class="arithmatex">\(R_{t+1}\)</span>。这点真信息一轮轮累积，加上估计之间互相校正，书里说：对任何固定策略，步长合适时 TD(0) 收敛到 <span class="arithmatex">\(v_\pi\)</span>（"For any fixed policy π, TD(0) has been proved to converge"，L9022–L9030，§6.2）。</p>
+<p><img alt="每局都从 C 走到右边出口，E 先变，第 2 局传到 D，第 3 局传到 C" src="../figures/15-td-spread.png" />
+<em>图 15-1 · TD 怎么把好消息一格一格往左传</em></p>
+<p><strong>机器人训练里也靠这一招</strong>：想象只做 32 步，后面的账交给评委来估，见<a href="https://wikieden.github.io/robot-motion-rl/lessons/10-bptt-critic.html">《机器人运控》第 10 章</a>。</p>
 <p><strong>一句话</strong>：用估计更新估计叫 bootstrapping；TD = MC 的采样 + DP 的 bootstrapping，不要 p、不等终局，也能收敛。</p>
 <h3 id="td-mc-2026-11-13">第四步：随机游走上的比赛：TD 学得比 MC 快（2026-11-13）</h3>
 <p><strong>例 6.2 的实验</strong>（例 6.2 里的学习曲线，L9046–L9100）：同样的随机游走，比较 TD(0) 和常数 α MC，看谁估得更快更准。</p>
@@ -280,7 +306,7 @@ jupyter lab ch15_td.ipynb</code></pre><p>也可以下载后直接用 VS Code 打
 <p>第 22 章的 GAE 会用一个参数 λ 在两者之间连续调节。</p>
 <p><strong>一句话</strong>：随机游走上 TD 比 MC 学得快（0.057 vs 0.076）；TD 方差小但有偏，MC 无偏但方差大。</p>
 <p><img alt="随机游走上的比赛：TD 比 MC 学得快" src="../figures/15-td-race.png" />
-<em>图 15-1 · 随机游走上 TD(0) 和 MC 的均方根误差随局数的变化</em></p>
+<em>图 15-2 · 随机游走上 TD(0) 和 MC 的均方根误差随局数的变化</em></p>
 <h3 id="td">动画演示：TD 走一步就更新，好消息从右往左传</h3>
 <p><img alt="时序差分" src="../animations/l15-td.gif" /></p>
 <p>可交互版：<a href="../animations/l15-td.html">animations/l15-td.html</a>（要能点按钮、拖滑块，需要用本地服务打开，见 <a href="../animations/index.html">animations/README.md</a>"跑起来看"）。</p>

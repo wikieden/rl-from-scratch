@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 23 章 · 从 TRPO 到 PPO：一批数据多用几次，但每次别改太多 · 从零学强化学习">
 <meta name="twitter:description" content="策略梯度每批数据只能走一步，太浪费；想多走几步，&quot;数据是旧策略采的&quot;怎么办？为什么要限制每次改动的幅度？PPO 的 clip 到底在剪什么？">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/23-ppo.html#article","headline":"第 23 章 · 从 TRPO 到 PPO：一批数据多用几次，但每次别改太多","url":"https://wikieden.github.io/rl-from-scratch/lessons/23-ppo.html","description":"策略梯度每批数据只能走一步，太浪费；想多走几步，\"数据是旧策略采的\"怎么办？为什么要限制每次改动的幅度？PPO 的 clip 到底在剪什么？","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/23-ppo.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 23 章 · 从 TRPO 到 PPO：一批数据多用几次，但每次别改太多"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/23-ppo.html#article","headline":"第 23 章 · 从 TRPO 到 PPO：一批数据多用几次，但每次别改太多","url":"https://wikieden.github.io/rl-from-scratch/lessons/23-ppo.html","description":"策略梯度每批数据只能走一步，太浪费；想多走几步，\"数据是旧策略采的\"怎么办？为什么要限制每次改动的幅度？PPO 的 clip 到底在剪什么？","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/23-ppo.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 23 章 · 从 TRPO 到 PPO：一批数据多用几次，但每次别改太多"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 23 章 · 从 TRPO 到 PPO：一批数据多用几次，但每次别改太多</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -185,6 +190,7 @@ jupyter lab ch23_ppo.ipynb</code></pre><p>也可以下载后直接用 VS Code �
 <p>这个"允许活动的小范围"就叫<strong>信任区域 trust region</strong>：在旧策略附近，替代目标是可信的；跑出这个范围就不可信了。</p>
 <p><strong>类比：开车用导航。</strong> 导航（替代目标）只在你附近一小段路上可靠，你按它开一小段，重新定位，再开一小段；而不是看一眼导航就闭着眼开 100 公里。</p>
 <p>TRPO 要解一个带约束的优化，用到二阶导数和共轭梯度（L161–L163），实现起来复杂。</p>
+<p><strong>补基础</strong>：KL 怎么量两个分布差多远，见<a href="https://wikieden.github.io/math-and-eval-stats/lessons/10-information-kl.html">《数学与评测统计》第 10 章</a>。</p>
 <p><strong>一句话</strong>：比率太极端、状态分布会变，所以每次只能在旧策略附近改；TRPO 用 KL ≤ δ 划出信任区域，但实现复杂。</p>
 <h3 id="ppo-1-1-2026-11-13">第四步：PPO：把比率剪在 [1 − ε, 1 + ε] 里（2026-11-13）</h3>
 <p><strong>PPO 的想法</strong>（<code>lec-09.txt</code> L84–L117；PPO 论文式 7，L142–L153）：不解约束优化，直接在目标里<strong>把比率剪掉</strong>，让它"改多了也没好处"：</p>
@@ -266,9 +272,31 @@ jupyter lab ch23_ppo.ipynb</code></pre><p>也可以下载后直接用 VS Code �
   4. π_old ← π_θ
 </code></pre>
 <p><strong><code>lec-10.txt</code> L171</strong>："PPO with clipping is a heuristic approximation to PPO with KL"：剪裁是对 KL 约束的一个简单近似。它简单、稳、好调，成了 2017 年以后最常用的强化学习算法：机器人运控（Isaac Gym 里的腿足机器人）、LLM 的 RLHF（InstructGPT）都用它。</p>
+<p><img alt="好动作的目标在 r = 1.2 以后变平，坏动作的目标在 r = 0.8 以下变平" src="../figures/23-ppo-clip.png" />
+<em>图 23-1 · 剪比率：改得对但改过头，就不再给好处</em></p>
+<p><strong>场景代码</strong>：跑 PPO 时盯住两个数：<code>approx_kl</code>（离旧策略大约多远）和 <code>clipfrac</code>（clip fraction，被剪的比例）。下面让新策略一点点走远：</p>
+<pre><code class="language-python">import torch
+
+torch.manual_seed(0)
+logp_old = torch.randn(1024) * 0.3 - 1.0
+adv = torch.randn(1024)
+for shift in (0.02, 0.1, 0.4):                       # 新策略离旧策略越来越远
+    logratio = torch.randn(1024) * shift
+    ratio = logratio.exp()
+    pg_loss = torch.max(-adv * ratio, -adv * ratio.clamp(0.8, 1.2)).mean()   # CleanRL ppo.py 第 265–267 行
+    approx_kl = ((ratio - 1) - logratio).mean()                              # 离旧策略多远
+    clipfrac = ((ratio - 1).abs() &gt; 0.2).float().mean()                      # 有多少样本被剪了
+    print(f&quot;approx_kl {approx_kl:.4f}  被剪的比例 {clipfrac:.0%}&quot;)
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">approx_kl 0.0002  被剪的比例 0%
+approx_kl 0.0047  被剪的比例 4%
+approx_kl 0.0840  被剪的比例 62%
+</code></pre>
+<p>第三行说明步子太大了：六成样本都被剪了。常见做法是 <code>approx_kl</code> 超过 0.01 到 0.02 就提前停下这一批。机器人上的整套超参，见<a href="https://wikieden.github.io/robot-motion-rl/lessons/03-ppo-recipe.html">《机器人运控》第 3 章</a>。</p>
 <p><strong>一句话</strong>：PPO 把比率剪在 [0.8, 1.2]，改得对但改过头时梯度为 0，改错方向时照样拉回；一批数据可以放心跑好几个 epoch。</p>
 <p><img alt="一批数据能用几次：普通策略梯度走 1 步，PPO 跑好几个 epoch" src="../figures/23-ppo-reuse.png" />
-<em>图 23-1 · 同一批数据：普通策略梯度只走 1 步，PPO 跑好几个 epoch</em></p>
+<em>图 23-2 · 同一批数据：普通策略梯度只走 1 步，PPO 跑好几个 epoch</em></p>
 <h3 id="ppo-r-a-0-a-0">动画演示：PPO 目标随比率 r 的形状：A &gt; 0 和 A &lt; 0 两张图</h3>
 <p><img alt="从 TRPO 到 PPO" src="../animations/l23-ppo.gif" /></p>
 <p>可交互版：<a href="../animations/l23-ppo.html">animations/l23-ppo.html</a>（要能点按钮、拖滑块，需要用本地服务打开，见 <a href="../animations/index.html">animations/README.md</a>"跑起来看"）。</p>

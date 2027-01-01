@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 14 章 · 蒙特卡洛 MC：一局走完，用真实回报的平均估价值 · 从零学强化学习">
 <meta name="twitter:description" content="不知道环境的 p，还能估出 v 吗？&quot;每个状态记一个平均回报&quot;具体怎么做？MC 有什么缺点？（《从零学强化学习》第 14 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/14-monte-carlo.html#article","headline":"第 14 章 · 蒙特卡洛 MC：一局走完，用真实回报的平均估价值","url":"https://wikieden.github.io/rl-from-scratch/lessons/14-monte-carlo.html","description":"不知道环境的 p，还能估出 v 吗？\"每个状态记一个平均回报\"具体怎么做？MC 有什么缺点？（《从零学强化学习》第 14 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/14-monte-carlo.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 14 章 · 蒙特卡洛 MC：一局走完，用真实回报的平均估价值"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/14-monte-carlo.html#article","headline":"第 14 章 · 蒙特卡洛 MC：一局走完，用真实回报的平均估价值","url":"https://wikieden.github.io/rl-from-scratch/lessons/14-monte-carlo.html","description":"不知道环境的 p，还能估出 v 吗？\"每个状态记一个平均回报\"具体怎么做？MC 有什么缺点？（《从零学强化学习》第 14 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/14-monte-carlo.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 14 章 · 蒙特卡洛 MC：一局走完，用真实回报的平均估价值"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 14 章 · 蒙特卡洛 MC：一局走完，用真实回报的平均估价值</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -173,6 +178,7 @@ jupyter lab ch14_monte_carlo.ipynb</code></pre><p>也可以下载后直接用 VS
 </tr>
 </tbody>
 </table>
+<p><strong>补基础</strong>："多试几次取平均"为什么靠谱、误差怎么随次数变小，见<a href="https://wikieden.github.io/math-and-eval-stats/lessons/16-monte-carlo-sampling.html">《数学与评测统计》第 16 章</a>。</p>
 <p><strong>一句话</strong>：MC 不需要 p：一局局玩，每经过一个状态就记下它之后的真实回报，取平均就是价值。</p>
 <h3 id="a-b-c-d-e-2026-11-13">第二步：随机游走：A B C D E 五个格子（2026-11-13）</h3>
 <p><strong>例 6.2 随机游走</strong>（L9046–L9080）。后面两章都用它：</p>
@@ -293,9 +299,36 @@ jupyter lab ch14_monte_carlo.ipynb</code></pre><p>也可以下载后直接用 VS
 </tbody>
 </table>
 <p><strong>RMS 误差</strong>（五个误差平方 → 平均 → 开根号）只有 0.0084。不知道任何概率，只靠玩，就估得很准。</p>
+<p><img alt="一局 C D E D C D E 走出右边，只有第一次到 C、D、E 时记账" src="../figures/14-monte-carlo-firstvisit.png" />
+<em>图 14-1 · 一局走完，怎么记账：每个状态只记第一次</em></p>
+<p><strong>场景代码</strong>：21 点（Blackjack）是教科书里的经典例子。策略很简单：到 20 点就停，否则一直要牌。玩 20 万局，给每种局面记平均：</p>
+<pre><code class="language-python">from collections import defaultdict
+import gymnasium as gym
+
+env = gym.make(&quot;Blackjack-v1&quot;, sab=True)          # 21 点：状态 =（我的点数，庄家明牌，有没有可当 11 的 A）
+V, N = defaultdict(float), defaultdict(int)
+for ep in range(200_000):
+    s, _ = env.reset(seed=ep)
+    visited, done = [], False
+    while not done:
+        visited.append(s)
+        s, r, term, trunc, _ = env.step(0 if s[0] &gt;= 20 else 1)   # 到 20 点就停，否则要牌
+        done = term or trunc
+    for x in visited:                             # 中间没有奖励，所以每步之后的回报都是最后的 r
+        N[x] += 1
+        V[x] += (r - V[x]) / N[x]                 # 第 13 章的增量平均
+for x in [(20, 10, False), (21, 10, False), (13, 10, False)]:
+    print(x, f&quot;走到 {N[x]} 次，价值 {V[x]:+.2f}&quot;)
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">(20, 10, False) 走到 11880 次，价值 +0.44
+(21, 10, False) 走到 5934 次，价值 +0.89
+(13, 10, False) 走到 7477 次，价值 -0.62
+</code></pre>
+<p><code>(13, 10, False)</code> 的意思是：我 13 点，庄家亮出 10，手里没有能当 11 用的 A。这个局面平均要输 0.62。</p>
 <p><strong>一句话</strong>：first-visit MC 每局每个状态只记第一次之后的回报，用增量公式更新平均；1000 局后误差不到 0.01。</p>
 <p><img alt="随机游走 A–E：first-visit MC 玩得越多，估计越贴近真值" src="../figures/14-monte-carlo-walk.png" />
-<em>图 14-1 · first-visit MC 玩 1、10、100、1000 局后的估计和真值</em></p>
+<em>图 14-2 · first-visit MC 玩 1、10、100、1000 局后的估计和真值</em></p>
 <h3 id="mc-mc-2026-11-13">第四步：常数步长 MC，以及 MC 的毛病：要等一局结束（2026-11-13）</h3>
 <p><strong>常数步长版</strong>（式 6.1，L8634–L8649）：把 <span class="arithmatex">\(\frac{1}{N(s)}\)</span> 换成固定的 α（第 13 章第四步）：</p>
 <div class="arithmatex">\[V(S_t) \leftarrow V(S_t) + \alpha\,\big[\,G_t - V(S_t)\,\big]\]</div>

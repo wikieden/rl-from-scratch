@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 16 章 · SARSA 与 Q-learning：用 TD 学 q，学会怎么做 · 从零学强化学习">
 <meta name="twitter:description" content="TD 只学会了&quot;评估&quot;，怎么用它来找最好的动作？SARSA 和 Q-learning 只差一个字，结果为什么会走出两条完全不同的路线？on-policy 和 off-policy 是什么意思？">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/16-sarsa-qlearning.html#article","headline":"第 16 章 · SARSA 与 Q-learning：用 TD 学 q，学会怎么做","url":"https://wikieden.github.io/rl-from-scratch/lessons/16-sarsa-qlearning.html","description":"TD 只学会了\"评估\"，怎么用它来找最好的动作？SARSA 和 Q-learning 只差一个字，结果为什么会走出两条完全不同的路线？on-policy 和 off-policy 是什么意思？","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/16-sarsa-qlearning.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 16 章 · SARSA 与 Q-learning：用 TD 学 q，学会怎么做"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/16-sarsa-qlearning.html#article","headline":"第 16 章 · SARSA 与 Q-learning：用 TD 学 q，学会怎么做","url":"https://wikieden.github.io/rl-from-scratch/lessons/16-sarsa-qlearning.html","description":"TD 只学会了\"评估\"，怎么用它来找最好的动作？SARSA 和 Q-learning 只差一个字，结果为什么会走出两条完全不同的路线？on-policy 和 off-policy 是什么意思？","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/16-sarsa-qlearning.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 16 章 · SARSA 与 Q-learning：用 TD 学 q，学会怎么做"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 16 章 · SARSA 与 Q-learning：用 TD 学 q，学会怎么做</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -196,6 +201,8 @@ jupyter lab ch16_sarsa_qlearning.ipynb</code></pre><p>也可以下载后直接�
 <li><strong>Q-learning 目标</strong> = <span class="arithmatex">\(-1 + \max = -1 + (-4) = -5\)</span>（用最好的 →）。</li>
 </ul>
 <p>同一步经历，两个算法得出不同的目标。</p>
+<p><img alt="同一步经历，SARSA 用真要做的动作得到 −6，Q-learning 用最大的动作得到 −5" src="../figures/16-sarsa-qlearning-target.png" />
+<em>图 16-1 · 同一步经历，两个算法给出两个目标</em></p>
 <p><strong>一句话</strong>：Q-learning 的目标用下一格最大的 Q，等于在采样解 Bellman 最优方程；学的是贪心策略的 <span class="arithmatex">\(q_*\)</span>，做的却是 ε-greedy（off-policy）。</p>
 <h3 id="2026-11-13">第四步：悬崖行走：一个走安全路，一个贴着悬崖走（2026-11-13）</h3>
 <p><strong>例 6.6 悬崖行走 cliff walking</strong>（L9563–L9642，图 6.4）：</p>
@@ -244,9 +251,35 @@ S C C C C C C C C C C G
 <li>如果让 ε 慢慢变到 0（不再乱走），两个算法都会收敛到贴着悬崖的最优路线（L9641–L9642）；</li>
 <li>Q-learning 的 off-policy 性质很有用：它可以从<strong>别人的经验</strong>、<strong>旧的经验</strong>里学最优策略，这正是第 18 章 DQN 用"经验回放"的基础。</li>
 </ol>
+<p><strong>场景代码</strong>：Gymnasium 里也有这个悬崖。下面是完整的 Q-learning，只有 20 来行：</p>
+<pre><code class="language-python">import gymnasium as gym
+import numpy as np
+
+env = gym.make(&quot;CliffWalking-v1&quot;)
+Q, rng = np.zeros((48, 4)), np.random.default_rng(0)
+for ep in range(500):
+    s, _ = env.reset(seed=ep)
+    done = False
+    while not done:
+        a = rng.integers(4) if rng.random() &lt; 0.1 else int(Q[s].argmax())
+        s2, r, done, _, _ = env.step(a)
+        target = r + (0 if done else Q[s2].max())      # 换成 Q[s2, 下一步真做的动作] 就是 SARSA
+        Q[s, a] += 0.5 * (target - Q[s, a])
+        s = s2
+s, _ = env.reset()
+path, total = [s], 0
+while s != 47 and len(path) &lt; 60:                      # 不再乱走，看学到的路线
+    s, r, *_ = env.step(int(Q[s].argmax()))
+    path.append(int(s)); total += r
+print(&quot;走过的行&quot;, sorted({p // 12 for p in path}), &quot;总奖励&quot;, total)
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">走过的行 [2, 3] 总奖励 -13
+</code></pre>
+<p>行从 0 数起，第 3 行是起点、悬崖和终点，第 2 行紧贴悬崖：它学到的正是贴边的最短路。机器人运控更常用另一类算法 PPO，数据用完就丢，为什么反而划算，见<a href="https://wikieden.github.io/robot-motion-rl/lessons/03-ppo-recipe.html">《机器人运控》第 3 章</a>。</p>
 <p><strong>一句话</strong>：悬崖上 SARSA 把自己的乱走算进去、绕远路，训练得分高；Q-learning 学最短路线、贴着悬崖，乱走时常掉下去；ε → 0 时两者一样。</p>
 <p><img alt="悬崖行走：SARSA 绕远走安全路，Q-learning 贴着悬崖走" src="../figures/16-sarsa-qlearning-cliff.png" />
-<em>图 16-1 · 悬崖行走训练 500 局后 SARSA 和 Q-learning 各自的贪心路线</em></p>
+<em>图 16-2 · 悬崖行走训练 500 局后 SARSA 和 Q-learning 各自的贪心路线</em></p>
 <h3 id="sarsa-q-learning">动画演示：悬崖边两条路线：SARSA 绕上去，Q-learning 贴着走</h3>
 <p><img alt="SARSA 与 Q-learning" src="../animations/l16-sarsa-qlearning.gif" /></p>
 <p>可交互版：<a href="../animations/l16-sarsa-qlearning.html">animations/l16-sarsa-qlearning.html</a>（要能点按钮、拖滑块，需要用本地服务打开，见 <a href="../animations/index.html">animations/README.md</a>"跑起来看"）。</p>

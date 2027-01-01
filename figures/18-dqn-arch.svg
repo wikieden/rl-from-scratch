@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">DQN 的数据怎么流：一边玩一边存，随机抽出来练</text>
+<text x="16.0" y="380.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">蓝色的主网络一直在学；紫色的目标网络只负责算目标，隔一阵才抄一次主网络。两处改动都是为了让训练稳住。</text>
+<rect x="30.0" y="70.0" width="150.0" height="64.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="105.0" y="98.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">环境</text>
+<text x="105.0" y="118.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">走一步，回 r、s′</text>
+<rect x="330.0" y="70.0" width="200.0" height="64.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="430.0" y="98.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">回放缓冲区</text>
+<text x="430.0" y="118.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">存满了丢最老的</text>
+<rect x="30.0" y="250.0" width="150.0" height="74.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="105.0" y="283.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">主网络 θ</text>
+<text x="105.0" y="303.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">ε-greedy 选动作</text>
+<rect x="620.0" y="70.0" width="220.0" height="64.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="730.0" y="98.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">目标网络 θ⁻</text>
+<text x="730.0" y="118.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">max Q(s′, ·; θ⁻)</text>
+<rect x="330.0" y="250.0" width="200.0" height="74.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="1"/>
+<text x="430.0" y="283.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">loss =（y − Q）²</text>
+<text x="430.0" y="303.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">平方误差，做回归</text>
+<rect x="620.0" y="250.0" width="220.0" height="74.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="730.0" y="283.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">目标 y</text>
+<text x="730.0" y="303.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">r + γ × 那个 max</text>
+<line x1="85.0" y1="250.0" x2="85.0" y2="136.0" stroke="#2563eb" stroke-width="1.6"/>
+<polygon points="85.0,136.0 89.2,143.9 80.8,143.9" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="34.8" y="182.5" width="44.3" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="57.0" y="194.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="normal">动作 a</text>
+<line x1="180.0" y1="102.0" x2="330.0" y2="102.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="330.0,102.0 322.1,106.2 322.1,97.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="210.8" y="85.5" width="88.5" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="255.0" y="97.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">存这一步的经历</text>
+<line x1="530.0" y1="102.0" x2="620.0" y2="102.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="620.0,102.0 612.1,106.2 612.1,97.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="546.2" y="85.5" width="57.7" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="575.0" y="97.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">抽 32 条</text>
+<line x1="430.0" y1="136.0" x2="430.0" y2="250.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="430.0,250.0 425.8,242.1 434.2,242.1" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="435.2" y="182.5" width="85.5" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="478.0" y="194.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">同一批的 s、a</text>
+<line x1="730.0" y1="136.0" x2="730.0" y2="250.0" stroke="#7c3aed" stroke-width="1.6"/>
+<polygon points="730.0,250.0 725.8,242.1 734.2,242.1" fill="#7c3aed" stroke="#7c3aed" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="620.0" y1="287.0" x2="530.0" y2="287.0" stroke="#7c3aed" stroke-width="1.6"/>
+<polygon points="530.0,287.0 537.9,282.8 537.9,291.2" fill="#7c3aed" stroke="#7c3aed" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="548.0" y="270.5" width="54.0" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="575.0" y="282.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="normal">标准答案</text>
+<line x1="330.0" y1="287.0" x2="180.0" y2="287.0" stroke="#dc2626" stroke-width="1.6"/>
+<polygon points="180.0,287.0 187.9,282.8 187.9,291.2" fill="#dc2626" stroke="#dc2626" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="209.8" y="270.5" width="90.3" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="255.0" y="282.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="normal">梯度下降，改 θ</text>
+<polyline points="105.0,324.0 105.0,352.0 868.0,352.0 868.0,102.0 842.0,102.0" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4" opacity="1"/>
+<polygon points="842.0,102.0 849.9,97.8 849.9,106.2" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="418.4" y="340.5" width="123.2" height="17.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="480.0" y="353.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="normal">每隔 N 步：θ⁻ ← θ</text>
+</svg>

@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 20 章 · 策略梯度与 REINFORCE：不学价值，直接调策略 · 从零学强化学习">
 <meta name="twitter:description" content="能不能跳过 Q，直接把策略本身调好？&quot;让好动作更常出现&quot;怎么写成数学？log 和那个&quot;方便的恒等式&quot;是干什么的？（《从零学强化学习》第 20 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/20-policy-gradient.html#article","headline":"第 20 章 · 策略梯度与 REINFORCE：不学价值，直接调策略","url":"https://wikieden.github.io/rl-from-scratch/lessons/20-policy-gradient.html","description":"能不能跳过 Q，直接把策略本身调好？\"让好动作更常出现\"怎么写成数学？log 和那个\"方便的恒等式\"是干什么的？（《从零学强化学习》第 20 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/20-policy-gradient.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 20 章 · 策略梯度与 REINFORCE：不学价值，直接调策略"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/20-policy-gradient.html#article","headline":"第 20 章 · 策略梯度与 REINFORCE：不学价值，直接调策略","url":"https://wikieden.github.io/rl-from-scratch/lessons/20-policy-gradient.html","description":"能不能跳过 Q，直接把策略本身调好？\"让好动作更常出现\"怎么写成数学？log 和那个\"方便的恒等式\"是干什么的？（《从零学强化学习》第 20 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/20-policy-gradient.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 20 章 · 策略梯度与 REINFORCE：不学价值，直接调策略"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 20 章 · 策略梯度与 REINFORCE：不学价值，直接调策略</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -230,6 +235,7 @@ jupyter lab ch20_policy_gradient.ipynb</code></pre><p>也可以下载后直接�
 <li>G 小或负：涨得少或反而降；</li>
 <li>和监督学习的区别（L49）：监督学习是"让标准答案的 log 概率变大"；策略梯度是"让每个动作的 log 概率按回报加权变大"。</li>
 </ul>
+<p><strong>想看完整推导</strong>：梯度怎么"搬进"期望里，一步步的式子见<a href="https://wikieden.github.io/math-and-eval-stats/lessons/24-policy-gradient.html">《数学与评测统计》第 24 章</a>。</p>
 <p><strong>一句话</strong>：策略梯度定理把 <span class="arithmatex">\(\nabla J\)</span> 写成期望 <span class="arithmatex">\(\mathbb{E}[G\,\nabla\log\pi]\)</span>，可以用样本估；回报大的动作被推得更可能。</p>
 <h3 id="reinforce2026-11-13">第四步：REINFORCE：抽一局，按回报推一把（2026-11-13）</h3>
 <p><strong>REINFORCE</strong>（Williams 1992；式 13.8，L25471；算法框 L25503）：用<strong>一个样本</strong>估梯度，马上走一步：</p>
@@ -269,9 +275,28 @@ jupyter lab ch20_policy_gradient.ipynb</code></pre><p>也可以下载后直接�
 <li>它是<strong>蒙特卡洛</strong>的（L25483–L25487）：要用整局的回报 <span class="arithmatex">\(G_t\)</span>，所以要等一局结束（同第 14 章）；</li>
 <li><strong>方差很大</strong>：注意上面"抽到差机器也被推高"：两台机器奖励都是正的，<strong>不管选哪个都会被推高</strong>，只是好的推得多一点。信号被淹没在噪声里，学得慢。下一章专门解决这个问题。</li>
 </ol>
+<p><img alt="回报 2 把概率从 0.5 推到 0.55，回报 10 推到 0.73，回报 −5 压到 0.38" src="../figures/20-policy-gradient-push.png" />
+<em>图 20-1 · 抽到谁，就把谁往上推；回报越大推得越多</em></p>
+<p><strong>场景代码</strong>：换成机器人，4096 个环境、每个 12 个关节一起算，loss 还是这一行：</p>
+<pre><code class="language-python">import torch
+from torch.distributions import Normal
+
+mean = torch.zeros(4096, 12, requires_grad=True)   # 4096 个环境、12 个关节，网络输出的均值
+pi = Normal(mean, torch.ones(12))
+action = pi.sample()                               # 抽动作时不带梯度
+logp = pi.log_prob(action).sum(-1)                 # 12 个关节各自独立：概率相乘 = log 相加
+ret = torch.randn(4096)                            # 每个环境拿到的回报（这里随便编）
+loss = -(logp * ret).mean()                        # 优化器只会下降，想上升就加负号
+loss.backward()
+print(&quot;log 概率的形状&quot;, tuple(logp.shape), &quot;；梯度的形状&quot;, tuple(mean.grad.shape))
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">log 概率的形状 (4096,) ；梯度的形状 (4096, 12)
+</code></pre>
+<p>一个动作有 12 个数，要把 12 个 log 概率加起来，变成"这个动作"的一个 log 概率。忘了 <code>.sum(-1)</code> 是常见错误。</p>
 <p><strong>一句话</strong>：REINFORCE = 抽一个动作，θ 沿 <span class="arithmatex">\(G\,\nabla\log\pi\)</span> 走一步；手算一步 π 从 0.5 到 0.55，500 步到 0.99；缺点是要等终局、方差大。</p>
 <p><img alt="REINFORCE 在两台老虎机上：好机器的概率一路升到 0.99" src="../figures/20-policy-gradient-reinforce.png" />
-<em>图 20-1 · REINFORCE 在两台老虎机上，好机器的概率随步数上升</em></p>
+<em>图 20-2 · REINFORCE 在两台老虎机上，好机器的概率随步数上升</em></p>
 <h3 id="_2">动画演示：好结果把概率推高，坏结果把概率压低</h3>
 <p><img alt="策略梯度" src="../animations/l20-policy-gradient.gif" /></p>
 <p>可交互版：<a href="../animations/l20-policy-gradient.html">animations/l20-policy-gradient.html</a>（要能点按钮、拖滑块，需要用本地服务打开，见 <a href="../animations/index.html">animations/README.md</a>"跑起来看"）。</p>

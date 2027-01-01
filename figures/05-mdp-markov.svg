@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">只有位置不够：同一个位置，下一步可能完全不同</text>
+<text x="16.0" y="310.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">两辆车现在都在 50 米处。只看位置，猜不出下一秒在哪；把速度也放进状态，下一步就定了，历史不用翻。</text>
+<line x1="230.0" y1="110.0" x2="690.0" y2="110.0" stroke="#d1d5db" stroke-width="2"/>
+<line x1="230.0" y1="105.0" x2="230.0" y2="115.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="230.0" y="142.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">30 米</text>
+<line x1="345.0" y1="105.0" x2="345.0" y2="115.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="345.0" y="142.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">40 米</text>
+<line x1="460.0" y1="105.0" x2="460.0" y2="115.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="460.0" y="142.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">50 米</text>
+<line x1="575.0" y1="105.0" x2="575.0" y2="115.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="575.0" y="142.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">60 米</text>
+<line x1="690.0" y1="105.0" x2="690.0" y2="115.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="690.0" y="142.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">70 米</text>
+<circle cx="460.0" cy="110.0" r="13" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<circle cx="575.0" cy="110.0" r="13" fill="#fff" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="476.0" y1="109.0" x2="559.0" y2="109.0" stroke="#2563eb" stroke-width="2.2"/>
+<polygon points="559.0,109.0 551.1,113.2 551.1,104.8" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="215.0" y="115.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#2563eb" text-anchor="end" font-weight="bold">甲车：往右 10 米/秒</text>
+<text x="710.0" y="115.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="bold">1 秒后：60 米</text>
+<line x1="230.0" y1="210.0" x2="690.0" y2="210.0" stroke="#d1d5db" stroke-width="2"/>
+<line x1="230.0" y1="205.0" x2="230.0" y2="215.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="230.0" y="242.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">30 米</text>
+<line x1="345.0" y1="205.0" x2="345.0" y2="215.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="345.0" y="242.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">40 米</text>
+<line x1="460.0" y1="205.0" x2="460.0" y2="215.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="460.0" y="242.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">50 米</text>
+<line x1="575.0" y1="205.0" x2="575.0" y2="215.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="575.0" y="242.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">60 米</text>
+<line x1="690.0" y1="205.0" x2="690.0" y2="215.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="690.0" y="242.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">70 米</text>
+<circle cx="460.0" cy="210.0" r="13" fill="#ea580c" stroke="#ea580c" stroke-width="1.4"/>
+<circle cx="345.0" cy="210.0" r="13" fill="#fff" stroke="#ea580c" stroke-width="2.2"/>
+<line x1="444.0" y1="209.0" x2="361.0" y2="209.0" stroke="#ea580c" stroke-width="2.2"/>
+<polygon points="361.0,209.0 368.9,204.8 368.9,213.2" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="215.0" y="215.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#ea580c" text-anchor="end" font-weight="bold">乙车：往左 10 米/秒</text>
+<text x="710.0" y="215.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="bold">1 秒后：40 米</text>
+<text x="460.0" y="62.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal">现在（两车位置相同）</text>
+</svg>

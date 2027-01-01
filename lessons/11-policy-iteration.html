@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 11 章 · 策略改进与策略迭代：评估一下，改一改，再评估 · 从零学强化学习">
 <meta name="twitter:description" content="知道了一份策略的价值，怎么得到一份更好的策略？反复&quot;评估 → 改进&quot;，为什么一定会走到最优？（《从零学强化学习》第 11 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/11-policy-iteration.html#article","headline":"第 11 章 · 策略改进与策略迭代：评估一下，改一改，再评估","url":"https://wikieden.github.io/rl-from-scratch/lessons/11-policy-iteration.html","description":"知道了一份策略的价值，怎么得到一份更好的策略？反复\"评估 → 改进\"，为什么一定会走到最优？（《从零学强化学习》第 11 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/11-policy-iteration.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 11 章 · 策略改进与策略迭代：评估一下，改一改，再评估"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/11-policy-iteration.html#article","headline":"第 11 章 · 策略改进与策略迭代：评估一下，改一改，再评估","url":"https://wikieden.github.io/rl-from-scratch/lessons/11-policy-iteration.html","description":"知道了一份策略的价值，怎么得到一份更好的策略？反复\"评估 → 改进\"，为什么一定会走到最优？（《从零学强化学习》第 11 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/11-policy-iteration.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 11 章 · 策略改进与策略迭代：评估一下，改一改，再评估"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 11 章 · 策略改进与策略迭代：评估一下，改一改，再评估</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -193,6 +198,39 @@ jupyter lab ch11_policy_iteration.ipynb</code></pre><p>也可以下载后直接�
 </tr>
 </tbody>
 </table>
+<p><strong>场景代码</strong>：给 FrozenLake 做策略迭代，再真的去走 2000 局：</p>
+<pre><code class="language-python">import gymnasium as gym
+import numpy as np
+
+env = gym.make(&quot;FrozenLake-v1&quot;, is_slippery=True)
+T, R = np.zeros((16, 4, 16)), np.zeros((16, 4))
+for s in range(16):
+    for a in range(4):
+        for prob, s2, rew, done in env.unwrapped.P[s][a]:
+            T[s, a, s2] += prob * (not done)
+            R[s, a] += prob * rew
+pi = np.zeros(16, dtype=int)                                  # 一开始：每格都往左
+for k in range(50):
+    idx = np.arange(16)
+    v = np.linalg.solve(np.eye(16) - 0.99 * T[idx, pi], R[idx, pi])   # 评估到底
+    new = (R + 0.99 * T @ v).round(10).argmax(1)              # 每格挑 q 最大的动作
+    if (new == pi).all():
+        break
+    pi = new
+wins = 0
+for ep in range(2000):                                        # 真的去走 2000 局
+    s, _ = env.reset(seed=ep)
+    done = False
+    while not done:
+        s, r, term, trunc, _ = env.step(int(pi[s]))
+        done = term or trunc
+    wins += r
+print(f&quot;{k} 次改进后不再变，走到终点 {wins / 2000:.1%}&quot;)
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">6 次改进后不再变，走到终点 74.1%
+</code></pre>
+<p>冰面会打滑，所以最优策略也不是每次都成功。这是环境的上限，不是没学好。</p>
 <p><strong>一句话</strong>：策略迭代 = 评估 → 贪心改进 → 评估 → …，策略不再变就停，停下时满足最优方程，就是最优。</p>
 <p><img alt="策略迭代：评估到底，再贪心改进，直到策略不再变" src="../figures/11-policy-iteration-cycle.png" />
 <em>图 11-1 · 策略迭代：评估 → 贪心改进 → 评估 → …，策略不再变时停</em></p>
@@ -226,6 +264,9 @@ jupyter lab ch11_policy_iteration.ipynb</code></pre><p>也可以下载后直接�
 </tr>
 </tbody>
 </table>
+<p><img alt="第 1 轮 10 格不对，第 2 轮 4 格不对，第 3 轮起全对" src="../figures/11-policy-iteration-early.png" />
+<em>图 11-2 · 评估才算了 3 轮，贪心策略就已经是最优的</em></p>
+<p><strong>同一个节奏</strong>：先打分，再改进，再打分。机器人自己练自己时也是这个圈，见<a href="https://wikieden.github.io/self-improving-robots/lessons/02-filter-loop.html">《从工具到自我进化》第 2 章</a>。</p>
 <p><strong>一句话</strong>：策略迭代每轮都要把评估算到底，其实评估没算完时贪心策略常已经对了，所以有了下一章"评估一轮就改"的价值迭代。</p>
 <h3 id="_2">动画演示：评估 ↔ 改进来回走，箭头一步步变成最优</h3>
 <p><img alt="策略迭代" src="../animations/l11-policy-iteration.gif" /></p>

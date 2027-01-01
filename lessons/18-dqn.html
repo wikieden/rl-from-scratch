@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 18 章 · DQN：神经网络 + 经验回放 + 目标网络 · 从零学强化学习">
 <meta name="twitter:description" content="把 Q-learning 的表格换成神经网络，会遇到什么麻烦？DQN 用了哪两个招数让训练稳下来？loss 到底在算什么？（《从零学强化学习》第 18 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/18-dqn.html#article","headline":"第 18 章 · DQN：神经网络 + 经验回放 + 目标网络","url":"https://wikieden.github.io/rl-from-scratch/lessons/18-dqn.html","description":"把 Q-learning 的表格换成神经网络，会遇到什么麻烦？DQN 用了哪两个招数让训练稳下来？loss 到底在算什么？（《从零学强化学习》第 18 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/18-dqn.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 18 章 · DQN：神经网络 + 经验回放 + 目标网络"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/18-dqn.html#article","headline":"第 18 章 · DQN：神经网络 + 经验回放 + 目标网络","url":"https://wikieden.github.io/rl-from-scratch/lessons/18-dqn.html","description":"把 Q-learning 的表格换成神经网络，会遇到什么麻烦？DQN 用了哪两个招数让训练稳下来？loss 到底在算什么？（《从零学强化学习》第 18 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/18-dqn.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 18 章 · DQN：神经网络 + 经验回放 + 目标网络"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 18 章 · DQN：神经网络 + 经验回放 + 目标网络</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -188,6 +193,28 @@ jupyter lab ch18_dqn.ipynb</code></pre><p>也可以下载后直接用 VS Code �
 </ul>
 <p>在两次对齐之间，目标是<strong>真正固定</strong>的，网络就是在做一个"稳稳当当的回归"（L33–L36："perfectly well-defined, stable regression"）。</p>
 <p><strong>另一种对齐法</strong>（L55–L67）：不隔一段时间整个复制，而是每一步让 <span class="arithmatex">\(\theta^-\)</span> 往 θ 挪一点点：<span class="arithmatex">\(\theta^- \leftarrow 0.995\,\theta^- + 0.005\,\theta\)</span>（Polyak 平均；Polyak 是苏联数学家的名字）。</p>
+<p><strong>场景代码</strong>：DQN 最核心的几行，照 CleanRL 的写法：</p>
+<pre><code class="language-python">import torch
+import torch.nn.functional as F
+
+q_net = torch.nn.Linear(4, 2)
+target_net = torch.nn.Linear(4, 2)
+target_net.load_state_dict(q_net.state_dict())                        # 一开始两份一样
+obs, next_obs = torch.randn(32, 4), torch.randn(32, 4)                # 从回放缓冲区随机抽的 32 条
+actions, rewards, dones = torch.randint(2, (32, 1)), torch.ones(32), torch.zeros(32)
+
+with torch.no_grad():                                                 # CleanRL dqn.py 第 197–201 行的写法
+    target_max, _ = target_net(next_obs).max(dim=1)                   # 目标网络给下一状态打分
+    td_target = rewards + 0.99 * target_max * (1 - dones)             # 结束了就没有&quot;明天&quot;
+old_val = q_net(obs).gather(1, actions).squeeze()                     # 只取当时真做的那个动作的 Q
+loss = F.mse_loss(td_target, old_val)
+loss.backward()
+print(&quot;主网络有梯度&quot;, q_net.weight.grad is not None, &quot;；目标网络有梯度&quot;, target_net.weight.grad is not None)
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">主网络有梯度 True ；目标网络有梯度 False
+</code></pre>
+<p><code>gather</code>（收集）是"每行按自己的下标取一个数"，见<a href="https://wikieden.github.io/pytorch-inside-out/lessons/12-index-scatter.html">《PyTorch 由内到外》第 12 章</a>。</p>
 <p><strong>一句话</strong>：目标里也有 θ，改 θ 目标就晃；目标网络 <span class="arithmatex">\(\theta^-\)</span> 专门算目标、隔一阵才对齐，让每段时间里的回归目标固定不动。</p>
 <h3 id="dqn2026-11-13">第四步：完整的 DQN，在走廊上跑一遍（2026-11-13）</h3>
 <p><strong>把三块拼起来</strong>（<code>lec-08.txt</code> L49–L54，"You'll implement this in HW3!"）：</p>
@@ -234,9 +261,11 @@ jupyter lab ch18_dqn.ipynb</code></pre><p>也可以下载后直接用 VS Code �
 </table>
 <p>完全对上。往左的 Q 都比往右小（比如第 4 格往左 0.81 &lt; 往右 1.0），贪心策略就是一直往右。</p>
 <p><strong>真正的 DQN</strong>（论文 2013 年）用同样的结构，只是网络换成看游戏画面的卷积网络，在 Atari 游戏上第一次让一个算法直接从像素学会玩几十个游戏。CS 285 HW3 的第一部分就是写这个（先在 CartPole、LunarLander 上，再到 Atari MsPacman）。</p>
+<p><img alt="环境的经历存进回放缓冲区，随机抽出来，由目标网络算目标，主网络做回归" src="../figures/18-dqn-arch.png" />
+<em>图 18-1 · DQN 的数据怎么流：一边玩一边存，随机抽出来练</em></p>
 <p><strong>一句话</strong>：DQN = ε-greedy 采样 + 回放缓冲区 + 目标网络 + 回归 loss；走廊上学到的 Q 和理论 <span class="arithmatex">\(0.9^{k-1}\)</span> 完全一致。</p>
 <p><img alt="走廊上的 DQN：学到的 Q(s, 右) 和理论值 γ^(4−s) 一致" src="../figures/18-dqn-corridor.png" />
-<em>图 18-1 · 走廊上 DQN 学到的 Q 值和理论值 0.9^(4−s)</em></p>
+<em>图 18-2 · 走廊上 DQN 学到的 Q 值和理论值 0.9^(4−s)</em></p>
 <h3 id="_2">动画演示：经验回放随机抽一批；目标网络隔一阵才对齐</h3>
 <p><img alt="DQN" src="../animations/l18-dqn.gif" /></p>
 <p>可交互版：<a href="../animations/l18-dqn.html">animations/l18-dqn.html</a>（要能点按钮、拖滑块，需要用本地服务打开，见 <a href="../animations/index.html">animations/README.md</a>"跑起来看"）。</p>

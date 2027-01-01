@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 9 章 · 最优价值与 Bellman 最优方程：把&quot;平均&quot;换成&quot;挑最好的&quot; · 从零学强化学习">
 <meta name="twitter:description" content="什么叫&quot;最好的策略&quot;？最好的策略下价值是多少？知道最优价值以后，怎么直接读出该做什么？（《从零学强化学习》第 9 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/09-optimal.html#article","headline":"第 9 章 · 最优价值与 Bellman 最优方程：把\"平均\"换成\"挑最好的\"","url":"https://wikieden.github.io/rl-from-scratch/lessons/09-optimal.html","description":"什么叫\"最好的策略\"？最好的策略下价值是多少？知道最优价值以后，怎么直接读出该做什么？（《从零学强化学习》第 9 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/09-optimal.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 9 章 · 最优价值与 Bellman 最优方程：把\"平均\"换成\"挑最好的\""}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/09-optimal.html#article","headline":"第 9 章 · 最优价值与 Bellman 最优方程：把\"平均\"换成\"挑最好的\"","url":"https://wikieden.github.io/rl-from-scratch/lessons/09-optimal.html","description":"什么叫\"最好的策略\"？最好的策略下价值是多少？知道最优价值以后，怎么直接读出该做什么？（《从零学强化学习》第 9 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/09-optimal.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 9 章 · 最优价值与 Bellman 最优方程：把\"平均\"换成\"挑最好的\""}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 9 章 · 最优价值与 Bellman 最优方程：把&quot;平均&quot;换成&quot;挑最好的&quot;</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -181,6 +186,18 @@ jupyter lab ch09_optimal.ipynb</code></pre><p>也可以下载后直接用 VS Cod
 <div class="arithmatex">\[q_*(s, a) = \sum_{s', r} p(s', r \mid s, a)\,\big[\,r + \gamma \max_{a'} q_*(s', a')\,\big]\]</div>
 <p><strong>白话</strong>：最优价值 = 挑一个动作，让"眼前奖励 + γ × 下一步的最优价值"平均起来最大。</p>
 <p><strong>注意环境那层还是平均</strong>：动作你能挑，但环境把你送到哪个 s' 你挑不了，只能按概率平均。</p>
+<p><strong>场景代码</strong>：训练代码里，"挑最好的"就是一个 <code>max</code>。一次处理一批状态，不许做的动作先填上负无穷：</p>
+<pre><code class="language-python">import torch
+
+q = torch.tensor([[13.5, 13.9, 14.2],           # 一批 2 个状态，每个状态 3 个动作的 q
+                  [16.9, 16.2, -torch.inf]])    # 第 2 个状态不许做动作 3：填 −∞
+best_value, best_action = q.max(dim=-1)         # 最优方程里的 max 和 argmax
+print(&quot;挑哪个动作&quot;, best_action.tolist(), &quot;价值&quot;, [round(x, 1) for x in best_value.tolist()])
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">挑哪个动作 [2, 0] 价值 [14.2, 16.9]
+</code></pre>
+<p><code>max</code> 同时给出两样东西：最大的值（算价值用）和它的位置（选动作用）。</p>
 <p><strong>一句话</strong>：最优方程 = 期望方程把"按 π 平均"换成"取 max"，环境那一层照旧按 p 平均。</p>
 <h3 id="v_2026-11-13">第三步：有了 <span class="arithmatex">\(v_*\)</span>，往前看一步就知道怎么做（2026-11-13）</h3>
 <p><strong>问题</strong>：机器人低电时，到底该搜索、等待还是充电？</p>
@@ -216,6 +233,9 @@ jupyter lab ch09_optimal.ipynb</code></pre><p>也可以下载后直接用 VS Cod
 <p>所以最优策略是：<strong>高电搜索，低电充电</strong>（一份确定性策略，第 6 章第二步）。</p>
 <p><strong>这叫"对 <span class="arithmatex">\(v_*\)</span> 贪心"</strong>（L4941–L4962）：每个状态只往前看<strong>一步</strong>，挑方括号最大的动作。平时"贪心 greedy"是贬义词（只顾眼前），但 <span class="arithmatex">\(v_*\)</span> 已经把<strong>以后所有的奖励</strong>都算进去了，所以只看一步的贪心，结果在长期看也是最优的。</p>
 <p><strong>有 <span class="arithmatex">\(q_*\)</span> 更省事</strong>（L4963–L4970）：连"往前看一步"都不用，直接挑 <span class="arithmatex">\(q_*(s, a)\)</span> 最大的动作；也<strong>不需要知道环境的 p</strong>。这就是第 16 章 Q-learning 要去学 <span class="arithmatex">\(q_*\)</span> 的原因。</p>
+<p><img alt="低电时搜索 14.686、等待 14.729、充电 15.254，充电最高" src="../figures/09-optimal-lookahead.png" />
+<em>图 9-1 · 往前看一步：低电时三个动作各值多少</em></p>
+<p><strong>连续的世界里也一样</strong>：如果模型是线性的、代价是平方的，"最优方程"可以直接用公式解，这就是 LQR，见<a href="https://wikieden.github.io/robot-motion-rl/lessons/12-lqr.html">《机器人运控》第 12 章</a>。</p>
 <p><strong>一句话</strong>：有了 <span class="arithmatex">\(v_*\)</span>，每个状态往前看一步挑最大就是最优动作；有了 <span class="arithmatex">\(q_*\)</span>，直接挑最大，连 p 都不用知道。</p>
 <h3 id="a-2442026-11-13">第四步：网格世界的最优解：A 格 24.4（2026-11-13）</h3>
 <p><strong>例 3.8</strong>（L4971–L4975，图 3.5）：还是第 8 章那张 5×5 网格，现在求最优价值：</p>
@@ -236,7 +256,7 @@ jupyter lab ch09_optimal.ipynb</code></pre><p>也可以下载后直接用 VS Cod
 <p><strong>原文的提醒</strong>（L5070–L5083）：直接解最优方程要三个前提：知道 p、算得动、状态满足马尔可夫。真实问题里经常做不到（双陆棋有 <span class="arithmatex">\(10^{20}\)</span> 个状态），所以强化学习通常只能<strong>近似地</strong>解最优方程。后面所有章节都是在讲怎么近似。</p>
 <p><strong>一句话</strong>：网格的最优策略是"绕回 A 刷 +10"，A 格 24.4；直接解最优方程要知道 p 且状态不多，现实中只能近似。</p>
 <p><img alt="同一个网格的最优价值 v*：A 格从 8.8 涨到 24.4" src="../figures/09-optimal-grid.png" />
-<em>图 9-1 · 同一个网格的最优价值 v</em>*</p>
+<em>图 9-2 · 同一个网格的最优价值 v</em>*</p>
 <h3 id="_2">动画演示：每格往前看一步挑最大，箭头就是最优策略</h3>
 <p><img alt="最优价值" src="../animations/l09-optimal.gif" /></p>
 <p>可交互版：<a href="../animations/l09-optimal.html">animations/l09-optimal.html</a>（要能点按钮、拖滑块，需要用本地服务打开，见 <a href="../animations/index.html">animations/README.md</a>"跑起来看"）。</p>

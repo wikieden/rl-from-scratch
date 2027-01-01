@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">梯度下降：坡陡步子大，坡缓步子小</text>
+<text x="16.0" y="340.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">f(w) = (w − 3)²，步长 0.1，从 w = 0 出发。箭头是斜率告诉你的方向；越靠近谷底斜率越小，自己就慢下来。</text>
+<line x1="110.0" y1="285.0" x2="670.0" y2="285.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="289.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0</text>
+<line x1="110.0" y1="214.5" x2="670.0" y2="214.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="218.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">3</text>
+<line x1="110.0" y1="144.0" x2="670.0" y2="144.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="148.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">6</text>
+<line x1="110.0" y1="73.5" x2="670.0" y2="73.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="77.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">9</text>
+<line x1="156.7" y1="50.0" x2="156.7" y2="285.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="156.7" y="300.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="250.0" y1="50.0" x2="250.0" y2="285.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="250.0" y="300.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">1</text>
+<line x1="343.3" y1="50.0" x2="343.3" y2="285.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="343.3" y="300.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">2</text>
+<line x1="436.7" y1="50.0" x2="436.7" y2="285.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="436.7" y="300.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">3</text>
+<line x1="530.0" y1="50.0" x2="530.0" y2="285.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="530.0" y="300.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">4</text>
+<line x1="623.3" y1="50.0" x2="623.3" y2="285.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="623.3" y="300.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">5</text>
+<line x1="110.0" y1="285.0" x2="670.0" y2="285.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="110.0" y1="50.0" x2="110.0" y2="285.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="390.0" y="317.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">参数 w</text>
+<text transform="translate(70.0,167.5) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">误差 f(w)</text>
+<polyline points="147.3,59.2 153.9,69.4 160.6,79.3 167.2,89.1 173.8,98.6 180.4,107.9 187.0,116.9 193.6,125.7 200.3,134.2 206.9,142.6 213.5,150.6 220.1,158.5 226.7,166.1 233.3,173.5 240.0,180.6 246.6,187.5 253.2,194.2 259.8,200.6 266.4,206.8 273.0,212.8 279.7,218.5 286.3,224.0 292.9,229.2 299.5,234.2 306.1,239.0 312.7,243.6 319.4,247.9 326.0,251.9 332.6,255.8 339.2,259.4 345.8,262.7 352.4,265.9 359.0,268.7 365.7,271.4 372.3,273.8 378.9,276.0 385.5,277.9 392.1,279.6 398.7,281.1 405.4,282.4 412.0,283.4 418.6,284.1 425.2,284.6 431.8,284.9 438.4,285.0 445.1,284.8 451.7,284.4 458.3,283.7 464.9,282.8 471.5,281.7 478.1,280.4 484.8,278.8 491.4,276.9 498.0,274.9 504.6,272.6 511.2,270.0 517.8,267.2 524.4,264.2 531.1,261.0 537.7,257.5 544.3,253.7 550.9,249.8 557.5,245.6 564.1,241.2 570.8,236.5 577.4,231.6 584.0,226.4 590.6,221.1 597.2,215.5 603.8,209.6 610.5,203.5 617.1,197.2 623.7,190.6 630.3,183.8 636.9,176.8 643.5,169.6 650.2,162.0 656.8,154.3 663.4,146.3 670.0,138.1" fill="none" stroke="#6b7280" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="156.7" y1="73.5" x2="212.7" y2="149.6" stroke="#2563eb" stroke-width="2"/>
+<polygon points="212.7,149.6 204.6,145.7 211.4,140.7" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="212.7" y1="149.6" x2="257.5" y2="198.4" stroke="#2563eb" stroke-width="2"/>
+<polygon points="257.5,198.4 249.0,195.4 255.2,189.7" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="257.5" y1="198.4" x2="293.3" y2="229.6" stroke="#2563eb" stroke-width="2"/>
+<polygon points="293.3,229.6 284.5,227.5 290.1,221.2" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="293.3" y1="229.6" x2="322.0" y2="249.5" stroke="#2563eb" stroke-width="2"/>
+<polygon points="322.0,249.5 313.0,248.4 317.9,241.5" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="322.0" y1="249.5" x2="344.9" y2="262.3" stroke="#2563eb" stroke-width="2"/>
+<polygon points="344.9,262.3 335.9,262.1 340.0,254.7" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="156.7" cy="73.5" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="0.5"/>
+<circle cx="212.7" cy="149.6" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="0.5"/>
+<circle cx="257.5" cy="198.4" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="0.5"/>
+<circle cx="293.3" cy="229.6" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="0.5"/>
+<circle cx="322.0" cy="249.5" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="0.5"/>
+<circle cx="344.9" cy="262.3" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="0.5"/>
+<circle cx="363.3" cy="270.5" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="0.5"/>
+<circle cx="377.9" cy="275.7" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="0.5"/>
+<circle cx="389.7" cy="279.0" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="0.5"/>
+<circle cx="399.1" cy="281.2" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="0.5"/>
+<circle cx="406.6" cy="282.6" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="0.5"/>
+<circle cx="412.6" cy="283.4" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="0.5"/>
+<circle cx="417.4" cy="284.0" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="0.5"/>
+<text x="725.0" y="90.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold">步</text>
+<text x="785.0" y="90.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold">w</text>
+<text x="845.0" y="90.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold">斜率</text>
+<text x="725.0" y="117.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">0</text>
+<text x="785.0" y="117.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">0</text>
+<text x="845.0" y="117.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">−6.00</text>
+<text x="725.0" y="144.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">1</text>
+<text x="785.0" y="144.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">0.6</text>
+<text x="845.0" y="144.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">−4.80</text>
+<text x="725.0" y="171.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">2</text>
+<text x="785.0" y="171.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">1.08</text>
+<text x="845.0" y="171.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">−3.84</text>
+<text x="725.0" y="198.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">3</text>
+<text x="785.0" y="198.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">1.464</text>
+<text x="845.0" y="198.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">−3.07</text>
+<text x="725.0" y="225.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">4</text>
+<text x="785.0" y="225.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">1.771</text>
+<text x="845.0" y="225.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">−2.46</text>
+<text x="436.7" y="261.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#16a34a" text-anchor="middle" font-weight="bold">谷底 w = 3</text>
+</svg>

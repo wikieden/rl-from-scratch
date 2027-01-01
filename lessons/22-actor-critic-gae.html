@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 22 章 · Actor-Critic、优势函数与 GAE：演员演，评委打分 · 从零学强化学习">
 <meta name="twitter:description" content="baseline 换成一个会学的价值网络，会得到什么算法？&quot;优势&quot;是什么意思？TD 误差怎么当成优势用？GAE 的 λ 在调什么？（《从零学强化学习》第 22 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/22-actor-critic-gae.html#article","headline":"第 22 章 · Actor-Critic、优势函数与 GAE：演员演，评委打分","url":"https://wikieden.github.io/rl-from-scratch/lessons/22-actor-critic-gae.html","description":"baseline 换成一个会学的价值网络，会得到什么算法？\"优势\"是什么意思？TD 误差怎么当成优势用？GAE 的 λ 在调什么？（《从零学强化学习》第 22 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/22-actor-critic-gae.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 22 章 · Actor-Critic、优势函数与 GAE：演员演，评委打分"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/22-actor-critic-gae.html#article","headline":"第 22 章 · Actor-Critic、优势函数与 GAE：演员演，评委打分","url":"https://wikieden.github.io/rl-from-scratch/lessons/22-actor-critic-gae.html","description":"baseline 换成一个会学的价值网络，会得到什么算法？\"优势\"是什么意思？TD 误差怎么当成优势用？GAE 的 λ 在调什么？（《从零学强化学习》第 22 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/22-actor-critic-gae.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 22 章 · Actor-Critic、优势函数与 GAE：演员演，评委打分"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 22 章 · Actor-Critic、优势函数与 GAE：演员演，评委打分</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -308,9 +313,11 @@ jupyter lab ch22_actor_critic_gae.ipynb</code></pre><p>也可以下载后直接�
 </tbody>
 </table>
 <p>λ = 1 那一行和 MC 那一行<strong>完全一样</strong>，验证了上面的公式。λ = 0 时第 0 步的优势只有 0.04（评委觉得这一步没什么），λ = 1 时是 0.31（最后赢了，功劳也分给第 0 步）。</p>
+<p><img alt="λ = 0 时第 0 步优势 0.04，λ = 0.95 时 0.289，λ = 1 时 0.31" src="../figures/22-actor-critic-gae-lambda.png" />
+<em>图 22-1 · λ 决定：最后那次成功，功劳往前分多少</em></p>
 <p><strong>一句话</strong>：GAE = 把后面的 δ 按 <span class="arithmatex">\((\gamma\lambda)^l\)</span> 加权求和；λ = 0 是一步 TD（稳但偏），λ = 1 是 MC（无偏但抖），常用 0.95。</p>
 <p><img alt="GAE：把后面的 TD 误差按 (γλ)ˡ 加权求和" src="../figures/22-actor-critic-gae-gae.png" />
-<em>图 22-1 · γ = 0.99 时 λ = 0.9、0.95、0.99 的 GAE 权重</em></p>
+<em>图 22-2 · γ = 0.99 时 λ = 0.9、0.95、0.99 的 GAE 权重</em></p>
 <h3 id="actor-critic2026-11-13">第四步：实践中的 actor-critic：一批数据、两个网络（2026-11-13）</h3>
 <p><strong>CS 285 第 6 讲 Part 4（L121–L139）把实际能用的版本叫"on-policy actor-critic，也就是真正能用的策略梯度"</strong>：</p>
 <pre><code>循环：
@@ -327,6 +334,30 @@ jupyter lab ch22_actor_critic_gae.ipynb</code></pre><p>也可以下载后直接�
 <li><strong>并行采样</strong>：一步 actor-critic 只用一条经历更新，太抖；A3C（<code>papers/a3c-1602.01783.txt</code>）让很多个环境副本并行跑，凑成一批再更新（<code>lec-06.txt</code> L114–L118）；</li>
 <li><strong>CS 285 HW2 §5</strong> 就是在第 21 章的代码上加 GAE，扫 λ = 0、0.95、0.98、0.99、1，在 LunarLander 上比较。</li>
 </ol>
+<p><strong>场景代码</strong>：真实代码一次算很多个环境，还要处理"半路摔倒重开"。第 1 列就是上一步的例子，第 2 列在第 1 步摔倒了：</p>
+<pre><code class="language-python">import torch
+
+def gae(rewards, values, dones, next_value, gamma=0.9, lam=0.95):   # 改写自 CleanRL ppo.py 第 218–231 行
+    adv, last = torch.zeros_like(rewards), 0.0
+    for t in reversed(range(len(rewards))):                         # 从最后一步往回扫
+        v_next = next_value if t == len(rewards) - 1 else values[t + 1]
+        alive = 1.0 - dones[t]                                      # 这一步结束了，就不接后面的账
+        delta = rewards[t] + gamma * v_next * alive - values[t]     # TD 误差
+        adv[t] = last = delta + gamma * lam * alive * last          # 递推：一次乘、一次加
+    return adv, adv + values                                        # 优势给 actor，回报给 critic 当答案
+
+r = torch.tensor([[0., 0.], [0., 0.], [1., 1.]])        # 形状（步数，环境数）：两个环境一起算
+v = torch.tensor([[.5, .5], [.6, .6], [.8, .8]])
+d = torch.tensor([[0., 0.], [0., 1.], [1., 1.]])        # 第 2 个环境在第 1 步就摔倒重开了
+adv, ret = gae(r, v, d, next_value=torch.zeros(2))
+print(adv.round(decimals=3))
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">tensor([[ 0.2890, -0.4730],
+        [ 0.2910, -0.6000],
+        [ 0.2000,  0.2000]])
+</code></pre>
+<p>第 1 列和手算的 0.289、0.291、0.20 一样。第 2 列里，最后那个 +1 是重开以后拿的，<code>alive</code> 把它挡住了，没有算到摔倒之前的动作头上。几千个环境怎么在一张显卡上同时跑，见<a href="https://wikieden.github.io/robot-sim-from-scratch/lessons/12-gpu-parallelism.html">《机器人仿真》第 12 章</a>。</p>
 <p><strong>一句话</strong>：实用的 actor-critic = 跑一批 → 训练评委 → GAE 算优势 → 归一化 → 演员走一步；这就是 PPO 的前一半。</p>
 <h3 id="_2">动画演示：δ 一个个算出来，λ 决定往后看多远</h3>
 <p><img alt="Actor-Critic 与 GAE" src="../animations/l22-actor-critic-gae.gif" /></p>

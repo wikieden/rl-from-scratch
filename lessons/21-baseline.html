@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 21 章 · baseline 与 reward-to-go：给策略梯度降噪 · 从零学强化学习">
 <meta name="twitter:description" content="REINFORCE 为什么学得这么慢？减掉一个&quot;基准线&quot;为什么不会把梯度弄错，却能大幅降噪？为什么一个动作只该为它之后的奖励负责？（《从零学强化学习》第 21 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/21-baseline.html#article","headline":"第 21 章 · baseline 与 reward-to-go：给策略梯度降噪","url":"https://wikieden.github.io/rl-from-scratch/lessons/21-baseline.html","description":"REINFORCE 为什么学得这么慢？减掉一个\"基准线\"为什么不会把梯度弄错，却能大幅降噪？为什么一个动作只该为它之后的奖励负责？（《从零学强化学习》第 21 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/21-baseline.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 21 章 · baseline 与 reward-to-go：给策略梯度降噪"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/21-baseline.html#article","headline":"第 21 章 · baseline 与 reward-to-go：给策略梯度降噪","url":"https://wikieden.github.io/rl-from-scratch/lessons/21-baseline.html","description":"REINFORCE 为什么学得这么慢？减掉一个\"基准线\"为什么不会把梯度弄错，却能大幅降噪？为什么一个动作只该为它之后的奖励负责？（《从零学强化学习》第 21 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/21-baseline.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 21 章 · baseline 与 reward-to-go：给策略梯度降噪"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 21 章 · baseline 与 reward-to-go：给策略梯度降噪</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -258,6 +263,25 @@ jupyter lab ch21_baseline.ipynb</code></pre><p>也可以下载后直接用 VS Co
 <li>平均：<span class="arithmatex">\(0.5 \times [5.25, -5.25] + 0.5 \times [-5.25, 5.25] = [0, 0]\)</span> ✓。</li>
 </ul>
 <p>所以减掉 b，<strong>期望不变</strong>（不改变方向），只<strong>改变每个样本的大小</strong>（降低方差）。</p>
+<p><strong>场景代码</strong>：baseline 一般由评委网络来报。它报得准不准，训练日志里看 explained variance（解释方差，评委说中了多少回报的起伏）：</p>
+<pre><code class="language-python">import numpy as np
+
+def explained_variance(y_pred, y_true):            # 训练日志里的 explained_variance
+    var_y = np.var(y_true)
+    return np.nan if var_y == 0 else 1 - np.var(y_true - y_pred) / var_y
+
+rng = np.random.default_rng(0)
+returns = rng.normal(10, 3, 1000)                  # 一批状态实际拿到的回报
+print(&quot;估得很准&quot;, round(explained_variance(returns + rng.normal(0, 0.5, 1000), returns), 2))
+print(&quot;只会报平均数&quot;, round(explained_variance(np.full(1000, 10.0), returns), 2))
+print(&quot;瞎猜&quot;, round(explained_variance(rng.normal(10, 3, 1000), returns), 2))
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">估得很准 0.97
+只会报平均数 0.0
+瞎猜 -1.12
+</code></pre>
+<p>1 是全说中；0 是只会报平均数；负数是比报平均数还差。训练时它应该慢慢往 1 靠，一直在 0 附近就要先查评委。</p>
 <p><strong>一句话</strong>：<span class="arithmatex">\(\mathbb{E}[b\nabla\log\pi] = b\nabla\sum\pi = b\nabla 1 = 0\)</span>；baseline 只要不随动作变，就不改变梯度的期望，只降方差。</p>
 <h3 id="reward-to-go2026-11-13">第四步：reward-to-go：一个动作只为它之后的奖励负责（2026-11-13）</h3>
 <p><strong>多步任务里还有一个浪费</strong>：第 20 章的公式里每个时刻 t 乘的是什么回报？如果乘的是<strong>整局的总回报</strong>，那么第 5 步的动作也要为第 1 步拿到的奖励"负责"。</p>
@@ -302,6 +326,9 @@ jupyter lab ch21_baseline.ipynb</code></pre><p>也可以下载后直接用 VS Co
 <div class="arithmatex">\[\nabla J \approx \frac1N\sum_{i}\sum_t \nabla\log\pi_\theta(a_{i,t} \mid s_{i,t})\,\big(\hat Q_{i,t} - b\big)\]</div>
 <p>这就是 CS 285 HW2 §3–§4 要实现的东西（命令行开关 <code>--use_reward_to_go</code>、<code>--use_baseline</code>；starter 里的函数是 <code>pg_agent.py</code> 的 <code>_discounted_reward_to_go</code>、<code>_estimate_advantage</code>）。</p>
 <p><strong>更好的 baseline</strong>：b 不一定是一个常数。让 b 随<strong>状态</strong>变：<span class="arithmatex">\(b(s) = \hat v(s)\)</span>，用第 17 章的函数近似学一个价值网络当 baseline，效果更好（式 13.11，L25624–L25640）。这一步把我们带到下一章的 Actor-Critic。</p>
+<p><img alt="左边每步都乘总分 3，右边乘往后剩的 3、2、2、0" src="../figures/21-baseline-rtg.png" />
+<em>图 21-2 · 每一步只对它后面的奖励负责</em></p>
+<p><strong>还有一条降抖动的路</strong>：如果能对环境求导，就不用靠"试了打分"。两种梯度放在一起比，见<a href="https://wikieden.github.io/robot-motion-rl/lessons/08-two-gradients.html">《机器人运控》第 8 章</a>。</p>
 <p><strong>一句话</strong>：reward-to-go 让时刻 t 只乘它之后的奖励（就是 <span class="arithmatex">\(G_t\)</span>），也不改期望、只降方差；再减一个随状态变的 baseline <span class="arithmatex">\(\hat v(s)\)</span>，就到了 Actor-Critic。</p>
 <h3 id="baseline">动画演示：减掉 baseline 前后，梯度样本散得多厉害</h3>
 <p><img alt="baseline 与 reward-to-go" src="../animations/l21-baseline.gif" /></p>

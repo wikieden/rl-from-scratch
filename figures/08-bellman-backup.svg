@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">回溯图：叶子上的数，一层层汇总到根上</text>
+<text x="16.0" y="380.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">高电这个状态。最右边先算“奖励 + 0.9 × 下一状态的价值”，按 p 平均成 q，再按 π 平均成 v = 15.828。</text>
+<circle cx="110.0" cy="190.0" r="46" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="110.0" y="186.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">高电</text>
+<text x="110.0" y="204.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">15.828</text>
+<circle cx="360.0" cy="120.0" r="9" fill="#1f2937" stroke="#1f2937" stroke-width="1.4"/>
+<text x="360.0" y="100.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">搜索</text>
+<text x="360.0" y="150.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="bold">q = 15.892</text>
+<line x1="348.0" y1="123.2" x2="156.2" y2="177.1" stroke="#2563eb" stroke-width="1.6"/>
+<polygon points="156.2,177.1 162.7,170.8 165.0,179.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="221.7" y="132.1" width="60.8" height="18.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="252.1" y="145.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="normal">π = 0.9</text>
+<circle cx="360.0" cy="290.0" r="9" fill="#1f2937" stroke="#1f2937" stroke-width="1.4"/>
+<text x="360.0" y="270.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">等待</text>
+<text x="360.0" y="320.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="bold">q = 15.245</text>
+<line x1="348.0" y1="285.5" x2="154.6" y2="207.8" stroke="#2563eb" stroke-width="1.6"/>
+<polygon points="154.6,207.8 163.5,206.9 160.4,214.7" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="220.9" y="228.7" width="60.8" height="18.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="251.3" y="242.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="normal">π = 0.1</text>
+<circle cx="590.0" cy="75.0" r="13" fill="#fff" stroke="#1f2937" stroke-width="1.8"/>
+<line x1="575.0" y1="75.0" x2="372.0" y2="120.0" stroke="#ea580c" stroke-width="1.6"/>
+<polygon points="372.0,120.0 378.8,114.2 380.7,122.4" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="443.1" y="79.5" width="60.8" height="18.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="473.5" y="93.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="normal">p = 0.8</text>
+<text x="612.0" y="71.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">高电，+2</text>
+<text x="612.0" y="90.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">2 + 0.9 × 15.828 = 16.245</text>
+<circle cx="590.0" cy="175.0" r="13" fill="#fff" stroke="#1f2937" stroke-width="1.8"/>
+<line x1="575.0" y1="175.0" x2="372.0" y2="120.0" stroke="#ea580c" stroke-width="1.6"/>
+<polygon points="372.0,120.0 380.8,118.0 378.6,126.2" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="443.1" y="129.5" width="60.8" height="18.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="473.5" y="143.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="normal">p = 0.2</text>
+<text x="612.0" y="171.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">低电，+2</text>
+<text x="612.0" y="190.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">2 + 0.9 × 13.869 = 14.482</text>
+<circle cx="590.0" cy="290.0" r="13" fill="#fff" stroke="#1f2937" stroke-width="1.8"/>
+<line x1="575.0" y1="290.0" x2="372.0" y2="290.0" stroke="#ea580c" stroke-width="1.6"/>
+<polygon points="372.0,290.0 379.9,285.8 379.9,294.2" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="450.6" y="272.0" width="45.7" height="18.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="473.5" y="285.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="normal">p = 1</text>
+<text x="612.0" y="286.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">高电，+1</text>
+<text x="612.0" y="305.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">1 + 0.9 × 15.828 = 15.245</text>
+<text x="480.0" y="346.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">箭头方向 = 数字往回传的方向</text>
+</svg>

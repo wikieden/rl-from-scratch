@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 12 章 · 价值迭代与 GPI：评估只算一轮就改进 · 从零学强化学习">
 <meta name="twitter:description" content="能不能把&quot;评估&quot;和&quot;改进&quot;合成一步？价值迭代和第 9 章的最优方程是什么关系？为什么说几乎所有 RL 算法都是&quot;广义策略迭代&quot;？（《从零学强化学习》第 12 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/12-value-iteration.html#article","headline":"第 12 章 · 价值迭代与 GPI：评估只算一轮就改进","url":"https://wikieden.github.io/rl-from-scratch/lessons/12-value-iteration.html","description":"能不能把\"评估\"和\"改进\"合成一步？价值迭代和第 9 章的最优方程是什么关系？为什么说几乎所有 RL 算法都是\"广义策略迭代\"？（《从零学强化学习》第 12 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/12-value-iteration.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 12 章 · 价值迭代与 GPI：评估只算一轮就改进"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/12-value-iteration.html#article","headline":"第 12 章 · 价值迭代与 GPI：评估只算一轮就改进","url":"https://wikieden.github.io/rl-from-scratch/lessons/12-value-iteration.html","description":"能不能把\"评估\"和\"改进\"合成一步？价值迭代和第 9 章的最优方程是什么关系？为什么说几乎所有 RL 算法都是\"广义策略迭代\"？（《从零学强化学习》第 12 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/12-value-iteration.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 12 章 · 价值迭代与 GPI：评估只算一轮就改进"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 12 章 · 价值迭代与 GPI：评估只算一轮就改进</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -219,6 +224,31 @@ jupyter lab ch12_value_iteration.ipynb</code></pre><p>也可以下载后直接�
 </tr>
 </tbody>
 </table>
+<p><strong>场景代码</strong>：换一个大一点的环境。Taxi（出租车）要接一位乘客送到目的地，有 500 个状态：</p>
+<pre><code class="language-python">import time
+import gymnasium as gym
+import numpy as np
+
+env = gym.make(&quot;Taxi-v4&quot;)                        # 出租车接送乘客：500 个状态、6 个动作
+nS, nA = env.observation_space.n, env.action_space.n
+T, R = np.zeros((nS, nA, nS)), np.zeros((nS, nA))
+for s in range(nS):
+    for a in range(nA):
+        for prob, s2, rew, done in env.unwrapped.P[s][a]:
+            T[s, a, s2] += prob * (not done)
+            R[s, a] += prob * rew
+v, t0 = np.zeros(nS), time.time()
+for k in range(10_000):
+    v_new = (R + 0.99 * T @ v).max(1)            # 和策略评估只差这一处：求平均换成取 max
+    if np.abs(v_new - v).max() &lt; 1e-6:
+        break
+    v = v_new
+print(f&quot;{nS} 个状态，{k + 1} 轮&quot;)
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">500 个状态，19 轮
+</code></pre>
+<p>状态从 16 个变成 500 个，代码一行没改，十几轮就停。</p>
 <p><strong>一句话</strong>：价值迭代每轮每格"挑最好的方向"，4×4 网格 4 轮就停在 <span class="arithmatex">\(v_*\)</span>；最后再贪心一次读出策略。</p>
 <p><img alt="4 × 4 网格：价值迭代几轮就停，评估随机策略要算一百多轮" src="../figures/12-value-iteration-converge.png" />
 <em>图 12-1 · 4 × 4 网格上价值迭代和策略评估每轮的最大变化</em></p>
@@ -226,6 +256,7 @@ jupyter lab ch12_value_iteration.ipynb</code></pre><p>也可以下载后直接�
 <p><strong>问题</strong>：到现在为止每一轮都要把<strong>所有</strong>状态更新一遍（叫一次 sweep，"扫一遍"）。双陆棋有 <span class="arithmatex">\(10^{20}\)</span> 个状态，扫一遍都要上千年（L6324–L6327）。</p>
 <p><strong>异步 DP asynchronous DP</strong>（§4.5，L6316–L6371）：不按"一轮一轮"来，<strong>想更新哪个状态就更新哪个</strong>，用的是其他状态当前的值（像第 10 章第四步的原地更新）。只要每个状态都<strong>还会被更新到</strong>，就仍然收敛。</p>
 <p><strong>好处</strong>：可以把力气花在<strong>重要的状态</strong>上。比如让智能体边玩边算，只更新它<strong>实际走到</strong>的那些状态（L6354–L6360）。这一点很关键：后面第 14–16 章的学习算法，本质上都是"只更新走到的状态"。</p>
+<p><strong>换个名字你可能见过</strong>：地图上找最短路的 Dijkstra 算法，可以看成"挑好了顺序、每格只更新一次"的价值迭代，见<a href="https://wikieden.github.io/math-and-eval-stats/lessons/58-path-planning.html">《数学与评测统计》第 58 章</a>。</p>
 <p><strong>一句话</strong>：异步 DP 不必每轮扫遍所有状态，挑着更新也收敛；只更新走到的状态，是通往"边玩边学"的桥。</p>
 <h3 id="2026-11-13_1">第四步：广义策略迭代：评估和改进，你推我拉（2026-11-13）</h3>
 <p><strong>回头看第 10–12 章</strong>：</p>
@@ -265,6 +296,8 @@ jupyter lab ch12_value_iteration.ipynb</code></pre><p>也可以下载后直接�
 <p><strong>类比：两个人拉一根绳调帐篷。</strong> 一人调高度，一人调松紧，互相影响，来回调几次，帐篷就搭正了。</p>
 <p><strong>原文 L6392–L6393</strong>：几乎所有强化学习方法都可以看成 GPI（"Almost all reinforcement learning methods are well described as GPI"）。第 6 章第四步的"评估 → 改进"循环，就是 GPI 的另一种画法。</p>
 <p><strong>DP 的局限</strong>（§4.7，L6446 起）：DP 必须<strong>知道 p</strong>。真实世界通常不知道环境的概率表：下一章开始，智能体只能<strong>自己去试</strong>。</p>
+<p><img alt="评估和改进两条线互相推拉，折线越走越近，交点是最优" src="../figures/12-value-iteration-gpi.png" />
+<em>图 12-2 · 广义策略迭代：评估和改进，你推我拉</em></p>
 <p><strong>一句话</strong>：GPI = 评估和改进你推我拉，最后同时满足就是最优；几乎所有 RL 算法都是它；DP 的毛病是要知道 p。</p>
 <h3 id="gpi">动画演示：价值迭代每轮挑最好的方向；GPI 的两股力量</h3>
 <p><img alt="价值迭代与 GPI" src="../animations/l12-value-iteration.gif" /></p>

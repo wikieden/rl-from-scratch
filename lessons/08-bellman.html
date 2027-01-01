@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 8 章 · Bellman 期望方程：今天的价值 = 眼前的奖励 + γ × 明天的价值 · 从零学强化学习">
 <meta name="twitter:description" content="不跑几千次，能不能直接算出 v？各个状态的价值之间有什么关系？书上那张 5×5 网格的数字是怎么来的？（《从零学强化学习》第 8 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/08-bellman.html#article","headline":"第 8 章 · Bellman 期望方程：今天的价值 = 眼前的奖励 + γ × 明天的价值","url":"https://wikieden.github.io/rl-from-scratch/lessons/08-bellman.html","description":"不跑几千次，能不能直接算出 v？各个状态的价值之间有什么关系？书上那张 5×5 网格的数字是怎么来的？（《从零学强化学习》第 8 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/08-bellman.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 8 章 · Bellman 期望方程：今天的价值 = 眼前的奖励 + γ × 明天的价值"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/08-bellman.html#article","headline":"第 8 章 · Bellman 期望方程：今天的价值 = 眼前的奖励 + γ × 明天的价值","url":"https://wikieden.github.io/rl-from-scratch/lessons/08-bellman.html","description":"不跑几千次，能不能直接算出 v？各个状态的价值之间有什么关系？书上那张 5×5 网格的数字是怎么来的？（《从零学强化学习》第 8 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/08-bellman.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 8 章 · Bellman 期望方程：今天的价值 = 眼前的奖励 + γ × 明天的价值"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 8 章 · Bellman 期望方程：今天的价值 = 眼前的奖励 + γ × 明天的价值</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -203,6 +208,8 @@ jupyter lab ch08_bellman.ipynb</code></pre><p>也可以下载后直接用 VS Cod
 </ul>
 <p>左边是 15.828，右边算出来也是 15.828：<strong>价值满足这个方程</strong>。</p>
 <p><strong>backup diagram（回溯图）</strong>（L4355–L4374）：书里画成一棵小树：顶上空心圆是 s，往下分出几个实心点（每个动作），每个实心点再分出几个空心圆（可能的 s'）。方程就是"从叶子往根汇总"：叶子的值往上按概率加权，汇到根上。</p>
+<p><img alt="高电状态的回溯图：三个结果汇总成两个 q，再汇总成 v = 15.828" src="../figures/08-bellman-backup.png" />
+<em>图 8-1 · 回溯图：叶子上的数，一层层汇总到根上</em></p>
 <p><strong>一句话</strong>：式 3.14 = 先按 p 把结果平均成 q，再按 π 把 q 平均成 v；代进真实价值，左右两边相等。</p>
 <h3 id="2026-11-13_1">第三步：几个状态，几个方程：直接解出价值（2026-11-13）</h3>
 <p><strong>关键想法</strong>：式 3.14 对<strong>每一个</strong>状态都成立。机器人有 2 个状态，就有 2 个方程，未知数是 <span class="arithmatex">\(v(\text{高})\)</span>、<span class="arithmatex">\(v(\text{低})\)</span> 两个数。</p>
@@ -237,6 +244,29 @@ jupyter lab ch08_bellman.ipynb</code></pre><p>也可以下载后直接用 VS Cod
 </tbody>
 </table>
 <p>原文 L4392 说：<span class="arithmatex">\(v_\pi\)</span> 是它 Bellman 方程的<strong>唯一解</strong>。第 10 章会讲一种不用解方程组、而是"反复代入"的算法，状态多时更好用。</p>
+<p><strong>场景代码</strong>：对 FrozenLake 做同样的事。先按"随机乱走"把转移表平均掉，再一行解出 16 个方程：</p>
+<pre><code class="language-python">import gymnasium as gym
+import numpy as np
+
+env = gym.make(&quot;FrozenLake-v1&quot;, is_slippery=True)
+nS, nA, gamma = 16, 4, 0.99
+P, r = np.zeros((nS, nS)), np.zeros(nS)         # 随机策略下的转移矩阵和一步平均奖励
+for s in range(nS):
+    for a in range(nA):
+        for prob, s2, rew, done in env.unwrapped.P[s][a]:
+            r[s] += prob * rew / nA
+            P[s, s2] += prob * (not done) / nA  # 结束以后没有&quot;明天&quot;，不接 v(s')
+
+v = np.linalg.solve(np.eye(nS) - gamma * P, r)  # v = r + γPv  →  (I − γP) v = r
+print(v.reshape(4, 4).round(3))
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">[[0.012 0.01  0.019 0.009]
+ [0.015 0.    0.039 0.   ]
+ [0.033 0.084 0.138 0.   ]
+ [0.    0.17  0.434 0.   ]]
+</code></pre>
+<p>右下角是终点，越靠近它价值越高；五个 0 是四个冰窟窿和终点：到了那里这一局就结束，没有以后。方程写成矩阵以后为什么一定有解，见<a href="https://wikieden.github.io/math-and-eval-stats/lessons/23-mdp-bellman.html">《数学与评测统计》第 23 章</a>。</p>
 <p><strong>一句话</strong>：每个状态一个 Bellman 方程，n 个状态 n 个一次方程，知道 p 就能直接解出全部价值。</p>
 <h3 id="55-a-882026-11-13">第四步：书上的 5×5 网格：随机乱走，A 格值 8.8（2026-11-13）</h3>
 <p><strong>例 3.5 网格世界</strong>（L4468 起，图 3.2）：</p>
@@ -263,7 +293,7 @@ jupyter lab ch08_bellman.ipynb</code></pre><p>也可以下载后直接用 VS Cod
 <p><strong>验证一下 A 格的方程</strong>：A 格任何动作都 +10 到 A'（A' 的价值 −1.3）：<span class="arithmatex">\(v(A) = 10 + 0.9 \times (-1.3) = 8.83 \approx 8.8\)</span> ✓（格子里的数四舍五入到一位小数，所以只差一点点）。</p>
 <p><strong>一句话</strong>：网格的 25 个价值是 25 个方程的解；A 格 8.8 小于 10，因为被传到容易撞墙的 A'。</p>
 <p><img alt="5 × 5 网格、随机乱走、γ = 0.9：25 个 Bellman 方程的解" src="../figures/08-bellman-grid.png" />
-<em>图 8-1 · 5 × 5 网格随机乱走时 25 个格子的价值</em></p>
+<em>图 8-2 · 5 × 5 网格随机乱走时 25 个格子的价值</em></p>
 <h3 id="_2">动画演示：网格上每格的价值 = 四个邻居的平均（打折）+ 奖励</h3>
 <p><img alt="Bellman 期望方程" src="../animations/l08-bellman.gif" /></p>
 <p>可交互版：<a href="../animations/l08-bellman.html">animations/l08-bellman.html</a>（要能点按钮、拖滑块，需要用本地服务打开，见 <a href="../animations/index.html">animations/README.md</a>"跑起来看"）。</p>

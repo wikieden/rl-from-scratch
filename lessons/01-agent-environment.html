@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 1 章 · 智能体与环境 agent &amp; environment · 从零学强化学习">
 <meta name="twitter:description" content="强化学习到底在&quot;学&quot;什么？谁在学、跟谁打交道？它和&quot;有标准答案&quot;的学习有什么不同？（《从零学强化学习》第 1 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/01-agent-environment.html#article","headline":"第 1 章 · 智能体与环境 agent & environment","url":"https://wikieden.github.io/rl-from-scratch/lessons/01-agent-environment.html","description":"强化学习到底在\"学\"什么？谁在学、跟谁打交道？它和\"有标准答案\"的学习有什么不同？（《从零学强化学习》第 1 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/01-agent-environment.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 1 章 · 智能体与环境 agent & environment"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/01-agent-environment.html#article","headline":"第 1 章 · 智能体与环境 agent & environment","url":"https://wikieden.github.io/rl-from-scratch/lessons/01-agent-environment.html","description":"强化学习到底在\"学\"什么？谁在学、跟谁打交道？它和\"有标准答案\"的学习有什么不同？（《从零学强化学习》第 1 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/01-agent-environment.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 1 章 · 智能体与环境 agent & environment"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 1 章 · 智能体与环境 agent &amp; environment</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -200,6 +205,22 @@ jupyter lab ch01_agent_environment.ipynb</code></pre><p>也可以下载后直接
 <div class="arithmatex">\[S_0,\ A_0,\ R_1,\ S_1,\ A_1,\ R_2,\ S_2,\ A_2,\ R_3,\ \dots\]</div>
 <p><strong>注意下标</strong>：奖励是做完动作<strong>之后</strong>才拿到的，所以第 0 步动作换来的奖励记作 <span class="arithmatex">\(R_1\)</span>，不是 <span class="arithmatex">\(R_0\)</span>。书的脚注 4（L3605–L3608）说：写成 <span class="arithmatex">\(R_{t+1}\)</span> 是为了强调"下一个奖励和下一个状态是一起决定的"；也有书写成 <span class="arithmatex">\(R_t\)</span>，两种写法都常见，读论文时留意一下。</p>
 <p><strong>小狗第一轮</strong>：<span class="arithmatex">\(S_0\)</span> = 主人举手，<span class="arithmatex">\(A_0\)</span> = 坐下，<span class="arithmatex">\(R_1 = 1\)</span>（一块零食），<span class="arithmatex">\(S_1\)</span> = 主人放下手。</p>
+<p><strong>场景代码</strong>：Gymnasium（OpenAI Gym 的后继，最常用的强化学习环境库，gym = 体育馆）里，"一来一回"就是这个循环。CartPole（cart = 小车，pole = 杆）要左右推车，让杆别倒：</p>
+<pre><code class="language-python">import gymnasium as gym
+
+env = gym.make(&quot;CartPole-v1&quot;)                  # 环境：小车上立一根杆，每撑一步奖励 1
+obs, info = env.reset(seed=0)                  # S₀：小车位置、速度、杆的角度、角速度
+for t in range(200):
+    action = int(obs[2] &gt; 0)                   # 智能体：杆往右倒就往右推（A_t）
+    obs, reward, terminated, truncated, info = env.step(action)   # 环境回 R_{t+1}、S_{t+1}
+    if terminated or truncated:
+        print(f&quot;第 {t + 1} 步结束，最后的状态 {obs.round(2)}&quot;)
+        break
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">第 41 步结束，最后的状态 [-0.32 -0.98  0.23  0.96]
+</code></pre>
+<p>每调一次 <code>env.step(动作)</code>，就走完一轮"动作过去，奖励和新状态回来"。</p>
 <p><strong>一句话</strong>：智能体看状态、做动作，环境回一个奖励和新状态；串起来就是轨迹，奖励的下标比动作大 1。</p>
 <p><img alt="智能体看状态、做动作；环境回一个奖励和新状态" src="../figures/01-agent-environment-loop.png" />
 <em>图 1-1 · 智能体与环境一来一回：动作过去，奖励和新状态回来；串起来就是轨迹</em></p>
@@ -280,6 +301,9 @@ jupyter lab ch01_agent_environment.ipynb</code></pre><p>也可以下载后直接
 </table>
 <p><strong>类比：开车。</strong> 你（智能体）能决定踩多深的油门；但车怎么加速、路滑不滑、红绿灯什么时候变，都不由你说了算，全是环境。</p>
 <p>最后一行很重要：<strong>奖励永远在环境那边</strong>。如果智能体能随便改自己的奖励，它就会直接把奖励改成最大，什么都不学了。</p>
+<p><img alt="机器人的策略程序是智能体，电机、身体、相机、奖励规则都在环境那边" src="../figures/01-agent-environment-boundary.png" />
+<em>图 1-2 · 机器人身上，只有做决定的程序算智能体</em></p>
+<p><strong>换到真机器人上看</strong>：一台人形机器人的状态、动作、奖励具体写哪些数，见<a href="https://wikieden.github.io/robot-motion-rl/lessons/02-tracking-mdp.html">《机器人运控》第 2 章</a>。</p>
 <p><strong>一句话</strong>：边界不是按"身体"划，而是按"能不能随意改"划；改不了的（包括奖励）都是环境。</p>
 <h3 id="_2">动画演示：看状态、做动作、拿奖励，串成轨迹</h3>
 <p><img alt="智能体与环境" src="../animations/l01-agent-environment.gif" /></p>

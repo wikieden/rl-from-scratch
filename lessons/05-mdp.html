@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 5 章 · 马尔可夫决策过程 MDP：环境的&quot;说明书&quot; p(s&#x27;, r | s, a) · 从零学强化学习">
 <meta name="twitter:description" content="环境怎么回应智能体的动作？能不能用一张表把环境完全写下来？&quot;马尔可夫&quot;是什么意思？（《从零学强化学习》第 5 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/05-mdp.html#article","headline":"第 5 章 · 马尔可夫决策过程 MDP：环境的\"说明书\" p(s', r | s, a)","url":"https://wikieden.github.io/rl-from-scratch/lessons/05-mdp.html","description":"环境怎么回应智能体的动作？能不能用一张表把环境完全写下来？\"马尔可夫\"是什么意思？（《从零学强化学习》第 5 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/05-mdp.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 5 章 · 马尔可夫决策过程 MDP：环境的\"说明书\" p(s', r | s, a)"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/05-mdp.html#article","headline":"第 5 章 · 马尔可夫决策过程 MDP：环境的\"说明书\" p(s', r | s, a)","url":"https://wikieden.github.io/rl-from-scratch/lessons/05-mdp.html","description":"环境怎么回应智能体的动作？能不能用一张表把环境完全写下来？\"马尔可夫\"是什么意思？（《从零学强化学习》第 5 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/05-mdp.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 5 章 · 马尔可夫决策过程 MDP：环境的\"说明书\" p(s', r | s, a)"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 5 章 · 马尔可夫决策过程 MDP：环境的&quot;说明书&quot; p(s&#x27;, r | s, a)</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -232,6 +237,23 @@ jupyter lab ch05_mdp.ipynb</code></pre><p>也可以下载后直接用 VS Code �
 </ul>
 <p><strong>铁律</strong>（式 3.3，L3615–L3617）：固定一组 <span class="arithmatex">\((s, a)\)</span>，所有可能的 <span class="arithmatex">\((s', r)\)</span> 概率加起来 = 1。"高电 + 搜索"：0.8 + 0.2 = 1 ✓；"低电 + 搜索"：0.7 + 0.3 = 1 ✓。</p>
 <p>这个 p 叫做 MDP 的<strong>动力学 dynamics</strong>（L3594）：它把环境怎么运转<strong>完全</strong>写清楚了。</p>
+<p><strong>场景代码</strong>：环境库里真有这张表。FrozenLake（结冰的湖）是一个 4 × 4 的冰面，走一步有 2/3 的可能打滑：</p>
+<pre><code class="language-python">import gymnasium as gym
+
+env = gym.make(&quot;FrozenLake-v1&quot;, is_slippery=True)   # 4×4 冰面，走一步可能打滑
+P = env.unwrapped.P                                 # 环境把 p(s', r | s, a) 整张表给了出来
+s, a = 14, 2                                        # 14 号格在终点左边，动作 2 是往右
+for prob, s_next, reward, done in P[s][a]:
+    print(f&quot;概率 {prob:.2f} → 格子 {s_next}，奖励 {reward}，结束 {done}&quot;)
+print(&quot;r(s, a) =&quot;, round(sum(p * r for p, _, r, _ in P[s][a]), 3))
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">概率 0.33 → 格子 14，奖励 0，结束 False
+概率 0.33 → 格子 15，奖励 1，结束 True
+概率 0.33 → 格子 10，奖励 0，结束 False
+r(s, a) = 0.333
+</code></pre>
+<p>每一行就是 p 的一个取值。三行概率加起来是 1，和上面说的一样。</p>
 <p><strong>一句话</strong>：<span class="arithmatex">\(p(s', r \mid s, a)\)</span> 就是那张表：已知 s 和 a，到 s'、拿 r 的概率；每组 (s, a) 加起来是 1。</p>
 <h3 id="2026-11-13_1">第三步：马尔可夫性质：只看现在，不用翻历史（2026-11-13）</h3>
 <p><strong>问题</strong>：机器人现在低电。它下一步会怎样，要不要知道它<strong>昨天</strong>做了什么？</p>
@@ -265,6 +287,9 @@ jupyter lab ch05_mdp.ipynb</code></pre><p>也可以下载后直接用 VS Code �
 </table>
 <p>原文 L3624–L3627 说得很准：这其实是对<strong>状态</strong>的要求，状态必须包含"过去对未来有影响的一切信息"。如果状态信息不全（开车只知道位置），就要把它补全，或者当成"部分可观测"的问题（CS 285 第 4 讲 L37 的 POMDP，本书后面不展开）。</p>
 <p><strong>有了马尔可夫性质，p 才够用</strong>：只要知道现在的 (s, a)，p 就能告诉你下一步的一切；不需要一张"按历史查"的大表。</p>
+<p><img alt="两辆车都在 50 米处，一辆往右一辆往左，下一秒位置不同" src="../figures/05-mdp-markov.png" />
+<em>图 5-2 · 只有位置不够：同一个位置，下一步可能完全不同</em></p>
+<p><strong>如果状态看不全呢</strong>？机器人常常只有一台相机，看不到背后。这种情况叫部分可观测，做法是记住一个"信念"，见<a href="https://wikieden.github.io/math-and-eval-stats/lessons/66-vln-decision.html">《数学与评测统计》第 66 章</a>。</p>
 <p><strong>一句话</strong>：马尔可夫 = 现在的状态已经说明了一切，未来只看现在，不翻历史。</p>
 <h3 id="p-2026-11-13">第四步：从 p 算出两个常用的量（2026-11-13）</h3>
 <p>p 有四个参数，有时用起来嫌啰嗦。书里从它派生出两个简化版：</p>

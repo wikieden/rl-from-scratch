@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">广义策略迭代：评估和改进，你推我拉</text>
+<text x="16.0" y="340.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">示意图。往上一步让价值跟上策略，往下一步让策略对价值贪心；每次都会破坏另一条，但越走越近，交点就是最优。</text>
+<line x1="120.0" y1="70.0" x2="760.0" y2="180.0" stroke="#ea580c" stroke-width="2.2"/>
+<line x1="120.0" y1="290.0" x2="760.0" y2="180.0" stroke="#2563eb" stroke-width="2.2"/>
+<text x="130.0" y="56.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#ea580c" text-anchor="start" font-weight="bold">价值和策略一致：v = vπ</text>
+<text x="130.0" y="316.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#2563eb" text-anchor="start" font-weight="bold">策略对价值贪心：π = greedy(v)</text>
+<line x1="170.0" y1="281.4" x2="285.0" y2="98.4" stroke="#ea580c" stroke-width="2"/>
+<polygon points="285.0,98.4 284.4,107.3 277.2,102.8" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="231.0" y="178.4" width="33.0" height="17.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="247.5" y="191.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#ea580c" text-anchor="middle" font-weight="normal">评估</text>
+<line x1="285.0" y1="98.4" x2="377.0" y2="245.8" stroke="#2563eb" stroke-width="2"/>
+<polygon points="377.0,245.8 369.2,241.3 376.4,236.8" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="334.5" y="160.6" width="33.0" height="17.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="351.0" y="173.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="normal">改进</text>
+<line x1="377.0" y1="245.8" x2="450.6" y2="126.8" stroke="#ea580c" stroke-width="2"/>
+<polygon points="450.6,126.8 450.0,135.8 442.8,131.4" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="450.6" y1="126.8" x2="509.5" y2="223.1" stroke="#2563eb" stroke-width="2"/>
+<polygon points="509.5,223.1 501.7,218.5 508.9,214.1" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="509.5" y1="223.1" x2="556.6" y2="145.0" stroke="#ea580c" stroke-width="2"/>
+<polygon points="556.6,145.0 556.1,154.0 548.9,149.7" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="556.6" y1="145.0" x2="594.3" y2="208.5" stroke="#2563eb" stroke-width="2"/>
+<polygon points="594.3,208.5 586.6,203.8 593.8,199.5" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="594.3" y1="208.5" x2="624.4" y2="156.7" stroke="#ea580c" stroke-width="2"/>
+<polygon points="624.4,156.7 624.1,165.7 616.8,161.4" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="624.4" y1="156.7" x2="648.5" y2="199.2" stroke="#2563eb" stroke-width="2"/>
+<polygon points="648.5,199.2 640.9,194.3 648.3,190.2" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="648.5" y1="199.2" x2="667.8" y2="164.2" stroke="#ea580c" stroke-width="2"/>
+<polygon points="667.8,164.2 667.7,173.2 660.3,169.1" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="760.0" cy="180.0" r="8" fill="#16a34a" stroke="#16a34a" stroke-width="1.4"/>
+<text x="776.0" y="185.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="16" fill="#16a34a" text-anchor="start" font-weight="bold">v*、π*</text>
+</svg>

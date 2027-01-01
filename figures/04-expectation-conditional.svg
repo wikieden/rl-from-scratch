@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">换个条件，概率和期望都跟着变</text>
+<text x="16.0" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">竖线右边是已经知道的事。每一行（固定一台机器）的概率加起来是 1；期望 = 10 × 出 10 的概率。</text>
+<text x="176.0" y="107.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14.5" fill="#dc2626" text-anchor="end" font-weight="bold">红色机器</text>
+<rect x="190.0" y="80.0" width="139.0" height="44.0" rx="4" fill="#dc2626" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="331.0" y="80.0" width="329.0" height="44.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.25"/>
+<text x="260.5" y="107.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">出 10：0.3</text>
+<text x="495.5" y="107.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">出 0：0.7</text>
+<text x="678.0" y="107.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#dc2626" text-anchor="start" font-weight="bold">E[X | 红] = 3</text>
+<text x="176.0" y="197.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14.5" fill="#2563eb" text-anchor="end" font-weight="bold">蓝色机器</text>
+<rect x="190.0" y="170.0" width="280.0" height="44.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<rect x="472.0" y="170.0" width="188.0" height="44.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.25"/>
+<text x="331.0" y="197.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">出 10：0.6</text>
+<text x="566.0" y="197.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">出 0：0.4</text>
+<text x="678.0" y="197.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#2563eb" text-anchor="start" font-weight="bold">E[X | 蓝] = 6</text>
+</svg>

@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 17 章 · 函数近似与梯度下降：表格装不下，换成一个会&quot;猜&quot;的函数 · 从零学强化学习">
 <meta name="twitter:description" content="状态多到表格装不下时（围棋、机器人的连续关节角），价值怎么存？&quot;梯度下降&quot;是什么？怎么用它把一个函数调得越来越准？（《从零学强化学习》第 17 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/17-function-approx.html#article","headline":"第 17 章 · 函数近似与梯度下降：表格装不下，换成一个会\"猜\"的函数","url":"https://wikieden.github.io/rl-from-scratch/lessons/17-function-approx.html","description":"状态多到表格装不下时（围棋、机器人的连续关节角），价值怎么存？\"梯度下降\"是什么？怎么用它把一个函数调得越来越准？（《从零学强化学习》第 17 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/17-function-approx.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 17 章 · 函数近似与梯度下降：表格装不下，换成一个会\"猜\"的函数"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/17-function-approx.html#article","headline":"第 17 章 · 函数近似与梯度下降：表格装不下，换成一个会\"猜\"的函数","url":"https://wikieden.github.io/rl-from-scratch/lessons/17-function-approx.html","description":"状态多到表格装不下时（围棋、机器人的连续关节角），价值怎么存？\"梯度下降\"是什么？怎么用它把一个函数调得越来越准？（《从零学强化学习》第 17 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/17-function-approx.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 17 章 · 函数近似与梯度下降：表格装不下，换成一个会\"猜\"的函数"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 17 章 · 函数近似与梯度下降：表格装不下，换成一个会&quot;猜&quot;的函数</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -272,6 +277,9 @@ jupyter lab ch17_function_approx.ipynb</code></pre><p>也可以下载后直接�
 </table>
 <p>多出来的 <span class="arithmatex">\(\nabla \hat v\)</span> 告诉你：<strong>每个参数对这个状态的估计影响多大</strong>，影响大的多改一点。线性函数时 <span class="arithmatex">\(\nabla \hat v = \mathbf x(s)\)</span>，就是特征本身（§9.4，L14020–L14060）。</p>
 <p><strong>"随机"在哪</strong>：每次只用<strong>一个</strong>样本（一个状态、一个回报）算梯度，而不是把所有状态的误差加起来再算，这叫<strong>随机梯度下降 SGD</strong>。每一步方向有点歪，但平均下来是对的。</p>
+<p><img alt="在抛物线上从 w = 0 走向 3，斜率越来越小，步子也越来越小" src="../figures/17-function-approx-gd.png" />
+<em>图 17-1 · 梯度下降：坡陡步子大，坡缓步子小</em></p>
+<p><strong>想慢慢看一遍</strong>：从一个权重讲到几千万个，见<a href="https://wikieden.github.io/mlp-from-scratch/lessons/05-gradient-descent.html">《从零读懂 MLP》第 5 章</a>；斜率怎么一层层传回去，见<a href="https://wikieden.github.io/beyond-transformer/lessons/02-backprop.html">《超越 Transformer》第 2 章</a>。</p>
 <p><strong>一句话</strong>：梯度下降 = 朝梯度反方向走一小步；用在价值上就是式 9.7：<span class="arithmatex">\(\mathbf w\)</span> 往"目标 − 估计"的方向挪，乘上每个参数的影响 <span class="arithmatex">\(\nabla\hat v\)</span>。</p>
 <h3 id="2026-11-13_3">第四步：随机游走上试一试：两个数就学会五个状态（2026-11-13）</h3>
 <p><strong>还是第 14–15 章的随机游走</strong>（A–E 五个格子）。这次不用表格，用<strong>线性函数</strong>，只有 2 个参数：</p>
@@ -313,9 +321,29 @@ jupyter lab ch17_function_approx.ipynb</code></pre><p>也可以下载后直接�
 <p>学到的 <span class="arithmatex">\(\mathbf w = [0.5,\ 0.341]\)</span>，真实答案是 <span class="arithmatex">\([0.5,\ 1/3]\)</span>：<strong>两个数</strong>就表示了全部五个状态，而且很准（因为真实价值本来就是一条直线）。</p>
 <p><strong>泛化的好处</strong>：假如有一局只经过了 D、E，表格版只会更新 D、E；线性版更新的是 <span class="arithmatex">\(w_1, w_2\)</span>，A、B、C 的估计也跟着动了。</p>
 <p><strong>用 TD 目标会怎样：半梯度</strong>（L13905–L13930）：把目标 <span class="arithmatex">\(U_t\)</span> 换成第 15 章的 <span class="arithmatex">\(R + \gamma\hat v(S', \mathbf w)\)</span>，就是<strong>半梯度 TD(0) semi-gradient TD</strong>。"半"是因为目标里也有 <span class="arithmatex">\(\mathbf w\)</span>，但求梯度时<strong>假装它是常数、不对它求导</strong>。这样做更快，但不再是严格的梯度下降，有时会不稳定。第 18 章的"目标网络"就是为了让这个"假装常数"真的变成常数。</p>
+<p><strong>场景代码</strong>：换成神经网络，流程不变，斜率由 PyTorch 自动算。注意 <code>torch.no_grad()</code>（不记梯度）那一行：</p>
+<pre><code class="language-python">import torch
+from torch import nn
+
+net = nn.Sequential(nn.Linear(4, 64), nn.ReLU(), nn.Linear(64, 1))
+opt = torch.optim.SGD(net.parameters(), lr=1e-2)
+s, r, s2 = torch.randn(32, 4), torch.ones(32), torch.randn(32, 4)
+
+with torch.no_grad():                            # 半梯度：目标里也有参数，但不对它求导
+    target = r + 0.9 * net(s2).squeeze(-1)
+loss = ((target - net(s).squeeze(-1)) ** 2).mean()
+opt.zero_grad()                                  # 清掉上一次的梯度
+loss.backward()                                  # 算出每个参数的斜率
+opt.step()                                       # 每个参数沿下坡方向走一小步
+print(&quot;目标带梯度吗：&quot;, target.requires_grad)
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">目标带梯度吗： False
+</code></pre>
+<p>目标里也有 <code>net</code>，但我们只想让"猜的值"去靠近目标，不想让目标迁就它，所以目标不求导。这就是"半梯度"在代码里的样子。</p>
 <p><strong>一句话</strong>：随机游走上 2 个参数的直线就学准了 5 个状态；目标换成 TD 叫半梯度，目标里的 <span class="arithmatex">\(\mathbf w\)</span> 不求导，快但可能不稳。</p>
 <p><img alt="两个参数的直线，学会五个状态的价值" src="../figures/17-function-approx-linear.png" />
-<em>图 17-1 · 两个参数的线性函数学到的五个状态价值和真值</em></p>
+<em>图 17-2 · 两个参数的线性函数学到的五个状态价值和真值</em></p>
 <h3 id="_2">动画演示：梯度下降一步步滑到谷底；直线拟合五个状态</h3>
 <p><img alt="函数近似与梯度下降" src="../animations/l17-function-approx.gif" /></p>
 <p>可交互版：<a href="../animations/l17-function-approx.html">animations/l17-function-approx.html</a>（要能点按钮、拖滑块，需要用本地服务打开，见 <a href="../animations/index.html">animations/README.md</a>"跑起来看"）。</p>

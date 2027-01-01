@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 7 章 · 价值函数 value function：v_π(s) 和 q_π(s, a) · 从零学强化学习">
 <meta name="twitter:description" content="一个状态&quot;好不好&quot;怎么用一个数说清楚？在某个状态先做某个动作，又值多少？这两个数之间什么关系？（《从零学强化学习》第 7 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/07-value.html#article","headline":"第 7 章 · 价值函数 value function：vπ(s) 和 qπ(s, a)","url":"https://wikieden.github.io/rl-from-scratch/lessons/07-value.html","description":"一个状态\"好不好\"怎么用一个数说清楚？在某个状态先做某个动作，又值多少？这两个数之间什么关系？（《从零学强化学习》第 7 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/07-value.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 7 章 · 价值函数 value function：v_π(s) 和 q_π(s, a)"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/07-value.html#article","headline":"第 7 章 · 价值函数 value function：vπ(s) 和 qπ(s, a)","url":"https://wikieden.github.io/rl-from-scratch/lessons/07-value.html","description":"一个状态\"好不好\"怎么用一个数说清楚？在某个状态先做某个动作，又值多少？这两个数之间什么关系？（《从零学强化学习》第 7 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/07-value.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 7 章 · 价值函数 value function：v_π(s) 和 q_π(s, a)"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 7 章 · 价值函数 value function：v_π(s) 和 q_π(s, a)</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -185,6 +190,27 @@ jupyter lab ch07_value.ipynb</code></pre><p>也可以下载后直接用 VS Code 
 </table>
 <p><strong>读这两个数</strong>：高电比低电值钱，大约多 2。为什么？低电时有 30% 搜索风险（被罚 −3），而且充电要花一步拿 0。</p>
 <p><strong>大小怎么理解</strong>：第 3 章说每步 +1 的回报是 <span class="arithmatex">\(\frac{1}{1-0.9} = 10\)</span>。高电时平均每步拿将近 1.6 左右，乘上"看 10 步"，就是 16 上下。数量级对得上。</p>
+<p><strong>场景代码</strong>：状态太多时列不成表，就训练一个网络来报价值，叫 critic（评委，第 22 章细讲）。它的答案就是"跑一局实际拿到的回报"：</p>
+<pre><code class="language-python">import torch
+from torch import nn
+
+class Critic(nn.Module):                        # 价值网络：输入状态，输出一个数 v(s)
+    def __init__(self, obs_dim):
+        super().__init__()
+        self.net = nn.Sequential(nn.Linear(obs_dim, 64), nn.Tanh(), nn.Linear(64, 1))
+
+    def forward(self, obs):
+        return self.net(obs).squeeze(-1)        # (批, 1) → (批,)
+
+obs, returns = torch.randn(32, 8), torch.randn(32)   # 32 个状态，和从它们出发实际拿到的回报
+critic = Critic(8)
+loss = ((critic(obs) - returns) ** 2).mean()    # 拟合回报，学到的就是回报的平均 = 价值
+print(tuple(critic(obs).shape), tuple(loss.shape))
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">(32,) ()
+</code></pre>
+<p>这里有个常见的坑：<code>squeeze(-1)</code> 去掉多出来的一维。不去掉的话，(32, 1) 减 (32,) 会悄悄变成 32 × 32 的表，训练不报错，但学不对。网络里每一层在做什么，见<a href="https://wikieden.github.io/mlp-from-scratch/lessons/01-layer.html">《从零读懂 MLP》第 1 章</a>。</p>
 <p><strong>一句话</strong>：不知道公式时，从 s 出发多跑几次、把折扣回报取平均，就估出了 <span class="arithmatex">\(v_\pi(s)\)</span>。</p>
 <p><img alt="多跑几次取平均：从高电、低电出发的折扣回报 → vπ" src="../figures/07-value-mc.png" />
 <em>图 7-1 · 从高电、低电出发跑 n 次取平均，估计逐渐贴近真值 15.828、13.869</em></p>
@@ -262,6 +288,9 @@ jupyter lab ch07_value.ipynb</code></pre><p>也可以下载后直接用 VS Code 
 <div class="arithmatex">\[q_\pi(s, a) = \sum_{s', r} p(s', r \mid s, a)\,[\,r + \gamma\, v_\pi(s')\,]\]</div>
 <p>例：<span class="arithmatex">\(q_\pi(\text{低电}, \text{充电}) = 1 \times [0 + 0.9 \times 15.828] = 14.245\)</span>（充电一定到高电、奖励 0）。</p>
 <p>这两个式子一接，就是第 8 章的 Bellman 方程。</p>
+<p><img alt="低电时搜索 13.511、等待 13.482、充电 14.245，按策略加权平均得到 13.869" src="../figures/07-value-qv.png" />
+<em>图 7-2 · 低电时三个动作的 q，和它们的加权平均 v</em></p>
+<p><strong>真机上怎么用</strong>："这个动作比平时好多少"就是 q 减 v。一个真实的机器人大模型靠它挑数据，见<a href="https://wikieden.github.io/vla-from-scratch/lessons/12-rl-recap.html">《VLA 从零》第 12 章</a>。</p>
 <p><strong>一句话</strong>：v 是按 π 对 q 的加权平均；q 是"这一步的奖励 + γ × 下一个状态的 v"的平均。</p>
 <h3 id="_2">动画演示：从一个状态出发跑很多次，回报的平均就是价值</h3>
 <p><img alt="价值函数" src="../animations/l07-value.gif" /></p>

@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 6 章 · 策略 policy π(a|s)：智能体的&quot;行事手册&quot; · 从零学强化学习">
 <meta name="twitter:description" content="智能体是怎么选动作的？&quot;策略&quot;写出来长什么样？为什么策略常常是随机的？（《从零学强化学习》第 6 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/06-policy.html#article","headline":"第 6 章 · 策略 policy π(a|s)：智能体的\"行事手册\"","url":"https://wikieden.github.io/rl-from-scratch/lessons/06-policy.html","description":"智能体是怎么选动作的？\"策略\"写出来长什么样？为什么策略常常是随机的？（《从零学强化学习》第 6 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/06-policy.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 6 章 · 策略 policy π(a|s)：智能体的\"行事手册\""}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/06-policy.html#article","headline":"第 6 章 · 策略 policy π(a|s)：智能体的\"行事手册\"","url":"https://wikieden.github.io/rl-from-scratch/lessons/06-policy.html","description":"智能体是怎么选动作的？\"策略\"写出来长什么样？为什么策略常常是随机的？（《从零学强化学习》第 6 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/06-policy.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 6 章 · 策略 policy π(a|s)：智能体的\"行事手册\""}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 6 章 · 策略 policy π(a|s)：智能体的&quot;行事手册&quot;</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -245,6 +250,27 @@ jupyter lab ch06_policy.ipynb</code></pre><p>也可以下载后直接用 VS Code
 <li><strong>对手会猜</strong>：石头剪刀布，固定出石头必输；随机出才不会被看穿；</li>
 <li><strong>好学</strong>：概率可以一点点调（0.5 → 0.52），后面第 20 章的策略梯度就是这样一点点调出来的。</li>
 </ol>
+<p><strong>场景代码</strong>：PyTorch（最常用的神经网络库）里，"加权骰子"是现成的。离散动作用 <code>Categorical</code>（类别分布），连续动作用 <code>Normal</code>（高斯分布，也叫正态分布）：</p>
+<pre><code class="language-python">import torch
+from torch import nn
+from torch.distributions import Categorical, Normal
+
+torch.manual_seed(0)
+obs = torch.randn(4, 8)                         # 4 个环境，每个 8 维观测
+
+logits = nn.Linear(8, 3)(obs)                   # 离散动作：3 个动作各一个分数
+pi = Categorical(logits=logits)                 # 分数 → 概率（里面就是 softmax）
+print(&quot;离散动作&quot;, pi.sample().tolist(), &quot;每行概率和&quot;, [round(x, 3) for x in pi.probs.sum(-1).tolist()])
+
+mean, log_std = nn.Linear(8, 12)(obs), torch.zeros(12)   # 连续动作：12 个关节各一个均值
+pi = Normal(mean, log_std.exp())                # 每个关节一条钟形曲线，从里面抽
+print(&quot;连续动作的形状&quot;, tuple(pi.sample().shape))
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">离散动作 [2, 0, 1, 2] 每行概率和 [1.0, 1.0, 1.0, 1.0]
+连续动作的形状 (4, 12)
+</code></pre>
+<p>分数怎么变成概率，见<a href="https://wikieden.github.io/transformer-visual/lessons/06-softmax-exp.html">《看得见的 Transformer》第 6 章</a>；钟形曲线见<a href="https://wikieden.github.io/math-and-eval-stats/lessons/09-gaussian.html">《数学与评测统计》第 9 章</a>。</p>
 <p><strong>一句话</strong>：随机策略按概率掷骰子选动作；确定性策略每个状态只选一个；随机让智能体能试、不被猜、好调。</p>
 <h3 id="2026-11-13_2">第三步：在策略下，下一步平均能拿多少奖励（2026-11-13）</h3>
 <p><strong>问题</strong>：机器人现在高电，按上面的策略走一步，<strong>平均</strong>能拿多少奖励？</p>
@@ -279,9 +305,11 @@ jupyter lab ch06_policy.ipynb</code></pre><p>也可以下载后直接用 VS Code
 <div class="arithmatex">\[0.2 \times 0.5 + 0.3 \times 1 + 0.5 \times 0 = 0.1 + 0.3 + 0 = 0.4\]</div>
 <p><strong><span class="arithmatex">\(\mathbb{E}_\pi\)</span> 的下标 π</strong> 就是在提醒：这个期望是"<strong>按策略 π 行事</strong>"时的平均，换一份策略，结果就变了。</p>
 <p><strong>这只是一步</strong>：1.9 和 0.4 只是"下一步"拿多少。低电时充电当下拿 0，但充满电以后能继续搜索拿 2。要把<strong>以后所有步</strong>都算进来，就是第 7 章的"价值"。</p>
+<p><img alt="高电时按 0.9 和 0.1 选动作，再由环境按 0.8 和 0.2 给结果，平均奖励 1.9" src="../figures/06-policy-twolayer.png" />
+<em>图 6-1 · 两层随机：先按策略掷，再由环境掷</em></p>
 <p><strong>一句话</strong>：一步的平均奖励 = 先按 π 选动作、再按 p 给结果，两层加权；<span class="arithmatex">\(\mathbb{E}_\pi\)</span> 表示"按 π 行事时的平均"。</p>
 <p><img alt="策略 π(a | s)：每个状态下各动作选几成" src="../figures/06-policy-policy.png" />
-<em>图 6-1 · 第 6 章的策略在两个状态下各动作的比例，以及一步平均奖励</em></p>
+<em>图 6-2 · 第 6 章的策略在两个状态下各动作的比例，以及一步平均奖励</em></p>
 <h3 id="2026-11-13_3">第四步：强化学习算法的三个部分（2026-11-13）</h3>
 <p>现在有了四样东西：状态、动作、奖励、策略。CS 285 第 4 讲（<code>lec-04.txt</code> L105–L110）把所有强化学习算法都画成同一个循环：</p>
 <pre><code>① 生成样本：按现在的策略 π 去环境里跑，收集轨迹

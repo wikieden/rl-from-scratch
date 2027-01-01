@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 2 章 · 奖励与回报 reward &amp; return：把一路的奖励加起来 · 从零学强化学习">
 <meta name="twitter:description" content="智能体的&quot;目标&quot;到底是什么？只看眼前这一步的奖励够不够？一局游戏怎么算总分？（《从零学强化学习》第 2 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/02-return.html#article","headline":"第 2 章 · 奖励与回报 reward & return：把一路的奖励加起来","url":"https://wikieden.github.io/rl-from-scratch/lessons/02-return.html","description":"智能体的\"目标\"到底是什么？只看眼前这一步的奖励够不够？一局游戏怎么算总分？（《从零学强化学习》第 2 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/02-return.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 2 章 · 奖励与回报 reward & return：把一路的奖励加起来"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/02-return.html#article","headline":"第 2 章 · 奖励与回报 reward & return：把一路的奖励加起来","url":"https://wikieden.github.io/rl-from-scratch/lessons/02-return.html","description":"智能体的\"目标\"到底是什么？只看眼前这一步的奖励够不够？一局游戏怎么算总分？（《从零学强化学习》第 2 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/02-return.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 2 章 · 奖励与回报 reward & return：把一路的奖励加起来"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 2 章 · 奖励与回报 reward &amp; return：把一路的奖励加起来</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -250,6 +255,24 @@ jupyter lab ch02_return.ipynb</code></pre><p>也可以下载后直接用 VS Code
 </tbody>
 </table>
 <p><strong>另一种是持续任务 continuing task</strong>（L4002–L4005）：没有终点，一直进行下去，比如一台一直开着的空调控制器。这种任务按式 3.7 一直加下去，总数可能变成<strong>无穷大</strong>（每步都 +1，加无穷多步），没法比较谁好谁坏。第 3 章用"打折"来解决。</p>
+<p><strong>场景代码</strong>：真实的环境库把"结束"分成两种。<code>terminated</code>（终止）是真的到头了，比如杆倒了；<code>truncated</code>（截断）是时间到了被叫停，杆还好好的：</p>
+<pre><code class="language-python">import gymnasium as gym
+from gymnasium.wrappers import RecordEpisodeStatistics
+
+env = RecordEpisodeStatistics(gym.make(&quot;CartPole-v1&quot;, max_episode_steps=30))  # 30 步就叫停
+for name, policy in [(&quot;跟着杆推&quot;, lambda o: int(o[2] &gt; 0)), (&quot;一直往右推&quot;, lambda o: 1)]:
+    obs, _ = env.reset(seed=0)
+    done = False
+    while not done:
+        obs, r, terminated, truncated, info = env.step(policy(obs))
+        done = terminated or truncated
+    print(name, &quot;回报&quot;, info[&quot;episode&quot;][&quot;r&quot;], &quot;倒了&quot; if terminated else &quot;到时间被叫停&quot;)
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">跟着杆推 回报 30.0 到时间被叫停
+一直往右推 回报 8.0 倒了
+</code></pre>
+<p>两种都要开新的一局，但含义不同：杆倒了，以后就没有奖励了；被叫停的，本来还能接着拿。第 15 章会看到混用它们会出什么错。</p>
 <p><strong>一句话</strong>：能切成一局一局的叫分幕任务，一局结束于终止状态；没完没了的叫持续任务，回报可能加到无穷大。</p>
 <h3 id="2026-11-13_2">第四步：奖励要说"要什么"，别说"怎么做"（2026-11-13）</h3>
 <p>奖励是你告诉智能体<strong>你想要什么</strong>的唯一方式。原文举了两个例子：</p>
@@ -278,6 +301,9 @@ jupyter lab ch02_return.ipynb</code></pre><p>也可以下载后直接用 VS Code
 <p>−5 比 −8 大，所以"每步 −1"就是在说"<strong>越快出去越好</strong>"，不用另外告诉它怎么走。</p>
 <p><strong>例 2：下棋，只在赢的时候给 +1</strong>（L3953–L3954，L3965–L3971）。如果你自作聪明，"吃对方一个子"也奖励，智能体可能学会<strong>拼命吃子、却输掉整盘棋</strong>。原文 L3970–L3971 的总结：奖励信号是用来告诉智能体<strong>要达到什么</strong>，而不是<strong>怎么去达到</strong>。</p>
 <p><strong>类比：给员工定考核。</strong> 只考核"打了多少电话"，员工就会拼命打没用的电话；考核"签了多少单"才是你真正要的。</p>
+<p><img alt="按吃子打分时输棋的下法分高，按输赢打分时赢棋的下法分高" src="../figures/02-return-hack.png" />
+<em>图 2-2 · 奖励写错了，智能体会认真地学坏（示意数字）</em></p>
+<p><strong>想多看一点</strong>：真机器人上没人给它打分，奖励从哪来？见<a href="https://wikieden.github.io/self-improving-robots/lessons/08-reward-sources.html">《从工具到自我进化》第 8 章</a>。</p>
 <p><strong>一句话</strong>：奖励只奖励最终想要的结果；奖励中间步骤，智能体会钻空子。</p>
 <h3 id="_2">动画演示：一局走完，从后往前看每一步的回报</h3>
 <p><img alt="奖励与回报" src="../animations/l02-return.gif" /></p>

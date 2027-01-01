@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 3 章 · 折扣 discount γ：远处的奖励打个折 · 从零学强化学习">
 <meta name="twitter:description" content="没完没了的任务，回报会加到无穷大，怎么办？为什么&quot;明天的 1 块钱不如今天的 1 块钱&quot;？回报能不能倒着算？（《从零学强化学习》第 3 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/03-discount.html#article","headline":"第 3 章 · 折扣 discount γ：远处的奖励打个折","url":"https://wikieden.github.io/rl-from-scratch/lessons/03-discount.html","description":"没完没了的任务，回报会加到无穷大，怎么办？为什么\"明天的 1 块钱不如今天的 1 块钱\"？回报能不能倒着算？（《从零学强化学习》第 3 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/03-discount.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 3 章 · 折扣 discount γ：远处的奖励打个折"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/03-discount.html#article","headline":"第 3 章 · 折扣 discount γ：远处的奖励打个折","url":"https://wikieden.github.io/rl-from-scratch/lessons/03-discount.html","description":"没完没了的任务，回报会加到无穷大，怎么办？为什么\"明天的 1 块钱不如今天的 1 块钱\"？回报能不能倒着算？（《从零学强化学习》第 3 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/03-discount.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 3 章 · 折扣 discount γ：远处的奖励打个折"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 3 章 · 折扣 discount γ：远处的奖励打个折</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -156,6 +161,7 @@ jupyter lab ch03_discount.ipynb</code></pre><p>也可以下载后直接用 VS Co
 <li><strong>解决无穷大</strong>（第 2 章第三步）：持续任务每步 +1，不打折就是 <span class="arithmatex">\(1+1+1+\cdots=\infty\)</span>；打折以后越往后越小，加起来是个有限的数（第三步算给你看）；</li>
 <li><strong>越远越不确定</strong>：明天的事比一年后的事更有把握，远处的奖励说不定拿不到，打点折扣更稳妥。</li>
 </ol>
+<p><strong>补基础</strong>：<span class="arithmatex">\(\gamma^k\)</span> 是次方，忘了的话看<a href="https://wikieden.github.io/transformer-visual/lessons/05-power-and-e.html">《看得见的 Transformer》第 5 章</a>。</p>
 <p><strong>一句话</strong>：γ 是每往后一步打的折，往后第 k 步的奖励乘 <span class="arithmatex">\(\gamma^k\)</span>。</p>
 <h3 id="2026-11-13">第二步：折扣回报的公式，一个个符号读（2026-11-13）</h3>
 <p>加上折扣，回报变成（式 3.8，L4024–L4041）：</p>
@@ -242,6 +248,22 @@ jupyter lab ch03_discount.ipynb</code></pre><p>也可以下载后直接用 VS Co
 </table>
 <p>越加越接近 10，但永远不会超过。</p>
 <p><strong>一个好用的直觉</strong>：<span class="arithmatex">\(\frac{1}{1-\gamma}\)</span> 大致是智能体"看多远"。γ = 0.9 大约看 10 步，γ = 0.99 大约看 100 步。</p>
+<p><strong>场景代码</strong>：机器人项目里怎么定 γ？先问"想让它看几秒以后的事"，再倒推：</p>
+<pre><code class="language-python">import numpy as np
+
+gamma, dt = 0.99, 0.02            # 腿足运控常见：每秒 50 次决策，每步 0.02 秒
+print(&quot;看多远：&quot;, round(1 / (1 - gamma)), &quot;步 =&quot;, round(1 / (1 - gamma) * dt, 2), &quot;秒&quot;)
+print(&quot;半衰期：&quot;, round(np.log(0.5) / np.log(gamma), 1), &quot;步&quot;)   # 权重降到一半要几步
+for hz in (50, 200):              # 控制频率变了，γ 要跟着改，才能看同样多的秒数
+    print(hz, &quot;Hz 想看 2 秒，γ =&quot;, 1 - 1 / (2 * hz))
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">看多远： 100 步 = 2.0 秒
+半衰期： 69.0 步
+50 Hz 想看 2 秒，γ = 0.99
+200 Hz 想看 2 秒，γ = 0.9975
+</code></pre>
+<p>同一个 γ = 0.99，控制频率从 50 Hz（每秒 50 次）换成 200 Hz，就只看得到 0.5 秒。换频率时 γ 要一起改。</p>
 <p><strong>一句话</strong>：只要 γ &lt; 1、奖励有上限，无穷多项也加得出有限的数；每步 +1 时总数是 <span class="arithmatex">\(\frac{1}{1-\gamma}\)</span>。</p>
 <p><img alt="折扣 γᵏ：往后第 k 步的奖励打几折" src="../figures/03-discount-gamma.png" />
 <em>图 3-1 · γ = 0.6、0.9、0.99 时往后第 k 步的权重 γᵏ</em></p>
@@ -286,6 +308,8 @@ jupyter lab ch03_discount.ipynb</code></pre><p>也可以下载后直接用 VS Co
 </table>
 <p>和第二步一项项加的 1.81 一样，但每一步只做一次乘法加法。后面第 8 章的 Bellman 方程、第 15 章的 TD，全都从这个式子长出来。</p>
 <p><strong>分幕和持续统一起来</strong>（§3.4，L4181–L4207）：把"一局结束"看成走进一个<strong>吸收状态</strong>：之后永远待在那里，奖励永远是 0。这样分幕任务的回报也能写成无穷和，后面的奖励全是 0，不影响结果。所以全书都用式 3.8 这一个公式。</p>
+<p><img alt="从 G3 = 0 开始往左，每格乘 0.9 再加这一步的奖励，得到 G0 = 1.81" src="../figures/03-discount-backward.png" />
+<em>图 3-2 · 倒着推回报：每一步只做一次乘、一次加</em></p>
 <p><strong>一句话</strong>：<span class="arithmatex">\(G_t = R_{t+1} + \gamma G_{t+1}\)</span>，从 <span class="arithmatex">\(G_T = 0\)</span> 倒着推，一步一个乘加。</p>
 <h3 id="_2">动画演示：折扣怎么让远处的奖励缩小；倒着推回报</h3>
 <p><img alt="折扣" src="../animations/l03-discount.gif" /></p>

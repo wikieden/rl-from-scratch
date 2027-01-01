@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/rl-from-scratch/og.png">
 <meta name="twitter:title" content="第 13 章 · 探索与利用：多臂老虎机与 ε-greedy · 从零学强化学习">
 <meta name="twitter:description" content="不知道环境的概率时，只能自己去试。总挑&quot;目前看起来最好的&quot;有什么问题？怎么在&quot;试新的&quot;和&quot;用好的&quot;之间平衡？怎么一边试一边更新平均值？（《从零学强化学习》第 13 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/13-bandit.html#article","headline":"第 13 章 · 探索与利用：多臂老虎机与 ε-greedy","url":"https://wikieden.github.io/rl-from-scratch/lessons/13-bandit.html","description":"不知道环境的概率时，只能自己去试。总挑\"目前看起来最好的\"有什么问题？怎么在\"试新的\"和\"用好的\"之间平衡？怎么一边试一边更新平均值？（《从零学强化学习》第 13 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/13-bandit.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 13 章 · 探索与利用：多臂老虎机与 ε-greedy"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/rl-from-scratch/lessons/13-bandit.html#article","headline":"第 13 章 · 探索与利用：多臂老虎机与 ε-greedy","url":"https://wikieden.github.io/rl-from-scratch/lessons/13-bandit.html","description":"不知道环境的概率时，只能自己去试。总挑\"目前看起来最好的\"有什么问题？怎么在\"试新的\"和\"用好的\"之间平衡？怎么一边试一边更新平均值？（《从零学强化学习》第 13 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/rl-from-scratch/og.png","dateModified":"2026-12-31","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/rl-from-scratch/#book"},"mainEntityOfPage":"https://wikieden.github.io/rl-from-scratch/lessons/13-bandit.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从零学强化学习","item":"https://wikieden.github.io/rl-from-scratch/"},{"@type":"ListItem","position":3,"name":"第 13 章 · 探索与利用：多臂老虎机与 ε-greedy"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -64,6 +64,7 @@ th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{backg
 details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
 details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container.mjx-wide{display:inline-block;vertical-align:middle;padding-bottom:5px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
@@ -115,7 +116,11 @@ details{border-radius:4px}
 .wk-foot .wk-gh{margin-left:0}
 @media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true},
+startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){var q,fit=function(){
+document.querySelectorAll("mjx-container:not([display])").forEach(function(c){c.classList.remove("mjx-wide");if(c.closest("td,th"))return;
+var b=c.closest("p,li,blockquote,summary,h1,h2,h3,h4,dd,main");if(b&&c.getBoundingClientRect().width>b.clientWidth)c.classList.add("mjx-wide")})};
+fit();addEventListener("resize",function(){clearTimeout(q);q=setTimeout(fit,150)})})}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
 <nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/ai-books/radar/">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从零学强化学习</a><span class="sep">/</span><span>第 13 章 · 探索与利用：多臂老虎机与 ε-greedy</span></span><span class="wk-gh"><a href="https://github.com/wikieden/rl-from-scratch" title="在 GitHub 上给 rl-from-scratch 点星"><img src="https://img.shields.io/github/stars/wikieden/rl-from-scratch?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
@@ -229,6 +234,22 @@ jupyter lab ch13_bandit.ipynb</code></pre><p>也可以下载后直接用 VS Code
 <p><strong>为什么有效</strong>（L2186–L2189）：因为每台机器都会被一直试下去，次数越来越多，每台的估计 <span class="arithmatex">\(Q(a)\)</span> 都会越来越接近真实值 <span class="arithmatex">\(q_*(a)\)</span>，贪心那部分自然就挑中了真正最好的。</p>
 <p><strong>代价</strong>：永远有 10% 的时间在乱拉，即使早就知道哪台最好。所以 89% 不是 100%。（实践中常让 ε 随时间慢慢变小。）</p>
 <p><strong>这个办法后面一直在用</strong>：第 16 章的 SARSA、Q-learning，第 18 章的 DQN，选动作都是 ε-greedy。</p>
+<p><strong>场景代码</strong>：真实训练里 ε 不是固定的。CleanRL（每个算法写在一个文件里的开源代码库，clean = 干净）的做法是一开始全靠乱试，慢慢降下来：</p>
+<pre><code class="language-python">def linear_schedule(start_e, end_e, duration, t):       # CleanRL dqn.py 第 106–108 行
+    slope = (end_e - start_e) / duration
+    return max(slope * t + start_e, end_e)
+
+for t in (0, 50_000, 125_000, 250_000, 400_000):        # 总共 50 万步，前一半慢慢降
+    print(t, round(linear_schedule(1.0, 0.05, 250_000, t), 3))
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">0 1.0
+50000 0.81
+125000 0.525
+250000 0.05
+400000 0.05
+</code></pre>
+<p>前期什么都不懂，多试；后期学得差不多了，多用。另一条路是算"这台比那台好的概率"，见<a href="https://wikieden.github.io/math-and-eval-stats/lessons/05-bootstrap-bayes.html">《数学与评测统计》第 5 章</a>。</p>
 <p><strong>一句话</strong>：ε-greedy = 1 − ε 的时间贪心、ε 的时间随便试；10% 的探索就能把找到最好机器的比例从 21% 拉到 89%。</p>
 <p><img alt="三台老虎机：每一步选到最好那台的比例（200 次实验平均）" src="../figures/13-bandit-eps.png" />
 <em>图 13-1 · ε = 0、0.01、0.1 时每一步选到最好机器的比例</em></p>
@@ -321,6 +342,8 @@ jupyter lab ch13_bandit.ipynb</code></pre><p>也可以下载后直接用 VS Code
 </tbody>
 </table>
 <p><strong>常数步长 α</strong>（§2.5，式 2.5，L2548）：如果机器的真实平均会<strong>慢慢变</strong>，最近的奖励更有参考价值，就把 <span class="arithmatex">\(\frac1n\)</span> 换成一个固定的 α（比如 0.1）：新奖励永远占 10% 的分量，越老的奖励影响越小。</p>
+<p><img alt="第 200 次以后真实平均从 1 变成 2，固定步长很快跟上，1/n 步长到第 400 次还差一截" src="../figures/13-bandit-step.png" />
+<em>图 13-2 · 机器变了：固定步长跟得上，真平均跟不上</em></p>
 <p><strong>一句话</strong>：增量更新 = 旧估计 + 步长 × (目标 − 旧估计)；步长 <span class="arithmatex">\(\frac1n\)</span> 就是真平均，常数 α 更看重最近的；这个句式贯穿全书。</p>
 <h3 id="vs-greedy">动画演示：三台老虎机，贪心 vs ε-greedy</h3>
 <p><img alt="探索与利用" src="../animations/l13-bandit.gif" /></p>

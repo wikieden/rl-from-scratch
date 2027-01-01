@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">评估才算了 3 轮，贪心策略就已经是最优的</text>
+<text x="16.0" y="330.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">箭头是按当时的价值贪心挑的方向（并列都画）。橙色格子和最终答案不同；第 3 轮起全对，后面的评估不再改变策略。</text>
+<text x="128.0" y="62.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">第 1 轮</text>
+<rect x="30.0" y="74.0" width="46.0" height="46.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="53.0" y="102.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">终</text>
+<rect x="80.0" y="74.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="103.0" y="102.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">←</text>
+<rect x="130.0" y="74.0" width="46.0" height="46.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="153.0" y="102.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">↑↓→←</text>
+<rect x="180.0" y="74.0" width="46.0" height="46.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="203.0" y="102.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">↑↓→←</text>
+<rect x="30.0" y="124.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="53.0" y="152.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↑</text>
+<rect x="80.0" y="124.0" width="46.0" height="46.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="103.0" y="152.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">↑↓→←</text>
+<rect x="130.0" y="124.0" width="46.0" height="46.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="153.0" y="152.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">↑↓→←</text>
+<rect x="180.0" y="124.0" width="46.0" height="46.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="203.0" y="152.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">↑↓→←</text>
+<rect x="30.0" y="174.0" width="46.0" height="46.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="53.0" y="202.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">↑↓→←</text>
+<rect x="80.0" y="174.0" width="46.0" height="46.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="103.0" y="202.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">↑↓→←</text>
+<rect x="130.0" y="174.0" width="46.0" height="46.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="153.0" y="202.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">↑↓→←</text>
+<rect x="180.0" y="174.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="203.0" y="202.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↓</text>
+<rect x="30.0" y="224.0" width="46.0" height="46.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="53.0" y="252.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">↑↓→←</text>
+<rect x="80.0" y="224.0" width="46.0" height="46.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="103.0" y="252.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">↑↓→←</text>
+<rect x="130.0" y="224.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="153.0" y="252.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">→</text>
+<rect x="180.0" y="224.0" width="46.0" height="46.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="203.0" y="252.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">终</text>
+<text x="128.0" y="294.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="bold">10 格还不对</text>
+<text x="346.0" y="62.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">第 2 轮</text>
+<rect x="248.0" y="74.0" width="46.0" height="46.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="271.0" y="102.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">终</text>
+<rect x="298.0" y="74.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="321.0" y="102.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">←</text>
+<rect x="348.0" y="74.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="371.0" y="102.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">←</text>
+<rect x="398.0" y="74.0" width="46.0" height="46.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="421.0" y="102.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">↑↓→←</text>
+<rect x="248.0" y="124.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="271.0" y="152.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↑</text>
+<rect x="298.0" y="124.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="321.0" y="152.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↑←</text>
+<rect x="348.0" y="124.0" width="46.0" height="46.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="371.0" y="152.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">↑↓→←</text>
+<rect x="398.0" y="124.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="421.0" y="152.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↓</text>
+<rect x="248.0" y="174.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="271.0" y="202.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↑</text>
+<rect x="298.0" y="174.0" width="46.0" height="46.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="321.0" y="202.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">↑↓→←</text>
+<rect x="348.0" y="174.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="371.0" y="202.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↓→</text>
+<rect x="398.0" y="174.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="421.0" y="202.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↓</text>
+<rect x="248.0" y="224.0" width="46.0" height="46.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="271.0" y="252.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">↑↓→←</text>
+<rect x="298.0" y="224.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="321.0" y="252.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">→</text>
+<rect x="348.0" y="224.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="371.0" y="252.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">→</text>
+<rect x="398.0" y="224.0" width="46.0" height="46.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="421.0" y="252.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">终</text>
+<text x="346.0" y="294.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="bold">4 格还不对</text>
+<text x="564.0" y="62.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">第 3 轮</text>
+<rect x="466.0" y="74.0" width="46.0" height="46.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="489.0" y="102.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">终</text>
+<rect x="516.0" y="74.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="539.0" y="102.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">←</text>
+<rect x="566.0" y="74.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="589.0" y="102.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">←</text>
+<rect x="616.0" y="74.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="639.0" y="102.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↓←</text>
+<rect x="466.0" y="124.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="489.0" y="152.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↑</text>
+<rect x="516.0" y="124.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="539.0" y="152.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↑←</text>
+<rect x="566.0" y="124.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="589.0" y="152.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↓←</text>
+<rect x="616.0" y="124.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="639.0" y="152.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↓</text>
+<rect x="466.0" y="174.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="489.0" y="202.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↑</text>
+<rect x="516.0" y="174.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="539.0" y="202.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↑→</text>
+<rect x="566.0" y="174.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="589.0" y="202.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↓→</text>
+<rect x="616.0" y="174.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="639.0" y="202.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↓</text>
+<rect x="466.0" y="224.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="489.0" y="252.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↑→</text>
+<rect x="516.0" y="224.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="539.0" y="252.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">→</text>
+<rect x="566.0" y="224.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="589.0" y="252.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">→</text>
+<rect x="616.0" y="224.0" width="46.0" height="46.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="639.0" y="252.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">终</text>
+<text x="564.0" y="294.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#16a34a" text-anchor="middle" font-weight="bold">全对</text>
+<text x="782.0" y="62.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">收敛以后</text>
+<rect x="684.0" y="74.0" width="46.0" height="46.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="707.0" y="102.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">终</text>
+<rect x="734.0" y="74.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="757.0" y="102.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">←</text>
+<rect x="784.0" y="74.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="807.0" y="102.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">←</text>
+<rect x="834.0" y="74.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="857.0" y="102.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↓←</text>
+<rect x="684.0" y="124.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="707.0" y="152.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↑</text>
+<rect x="734.0" y="124.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="757.0" y="152.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↑←</text>
+<rect x="784.0" y="124.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="807.0" y="152.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↓←</text>
+<rect x="834.0" y="124.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="857.0" y="152.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↓</text>
+<rect x="684.0" y="174.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="707.0" y="202.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↑</text>
+<rect x="734.0" y="174.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="757.0" y="202.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↑→</text>
+<rect x="784.0" y="174.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="807.0" y="202.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↓→</text>
+<rect x="834.0" y="174.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="857.0" y="202.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↓</text>
+<rect x="684.0" y="224.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="707.0" y="252.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">↑→</text>
+<rect x="734.0" y="224.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="757.0" y="252.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">→</text>
+<rect x="784.0" y="224.0" width="46.0" height="46.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2"/>
+<text x="807.0" y="252.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">→</text>
+<rect x="834.0" y="224.0" width="46.0" height="46.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="857.0" y="252.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">终</text>
+<text x="782.0" y="294.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#16a34a" text-anchor="middle" font-weight="bold">全对</text>
+</svg>

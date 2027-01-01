@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="290" viewBox="0 0 900 290">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">倒着推回报：每一步只做一次乘、一次加</text>
+<text x="16.0" y="280.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">奖励 1, 0, 1，γ = 0.9。从结束那步的 0 开始，往左一格：乘 0.9，再加上这一步的奖励。G₀ = 1.81，和逐项相加一样。</text>
+<rect x="70.0" y="150.0" width="110.0" height="56.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="125.0" y="182.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">G₀ = 1.81</text>
+<text x="125.0" y="228.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">t = 0</text>
+<rect x="185.0" y="72.0" width="90.0" height="34.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="230.0" y="93.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">R₁ = 1</text>
+<line x1="282.0" y1="178.0" x2="183.0" y2="178.0" stroke="#2563eb" stroke-width="1.6"/>
+<polygon points="183.0,178.0 190.9,173.8 190.9,182.2" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="211.3" y="159.5" width="41.4" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="232.0" y="171.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="normal">× 0.9</text>
+<line x1="220.0" y1="108.0" x2="162.0" y2="148.0" stroke="#ea580c" stroke-width="1.6"/>
+<polygon points="162.0,148.0 166.1,140.0 170.9,147.0" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="170.9" y="115.0" width="16.1" height="19.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="179.0" y="129.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#ea580c" text-anchor="middle" font-weight="normal">+</text>
+<rect x="285.0" y="150.0" width="110.0" height="56.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="340.0" y="182.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">G₁ = 0.9</text>
+<text x="340.0" y="228.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">t = 1</text>
+<rect x="400.0" y="72.0" width="90.0" height="34.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="445.0" y="93.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">R₂ = 0</text>
+<line x1="497.0" y1="178.0" x2="398.0" y2="178.0" stroke="#2563eb" stroke-width="1.6"/>
+<polygon points="398.0,178.0 405.9,173.8 405.9,182.2" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="426.3" y="159.5" width="41.4" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="447.0" y="171.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="normal">× 0.9</text>
+<line x1="435.0" y1="108.0" x2="377.0" y2="148.0" stroke="#ea580c" stroke-width="1.6"/>
+<polygon points="377.0,148.0 381.1,140.0 385.9,147.0" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="385.9" y="115.0" width="16.1" height="19.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="394.0" y="129.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#ea580c" text-anchor="middle" font-weight="normal">+</text>
+<rect x="500.0" y="150.0" width="110.0" height="56.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="555.0" y="182.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">G₂ = 1</text>
+<text x="555.0" y="228.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">t = 2</text>
+<rect x="615.0" y="72.0" width="90.0" height="34.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.3"/>
+<text x="660.0" y="93.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">R₃ = 1</text>
+<line x1="712.0" y1="178.0" x2="613.0" y2="178.0" stroke="#2563eb" stroke-width="1.6"/>
+<polygon points="613.0,178.0 620.9,173.8 620.9,182.2" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="641.3" y="159.5" width="41.4" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="662.0" y="171.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="normal">× 0.9</text>
+<line x1="650.0" y1="108.0" x2="592.0" y2="148.0" stroke="#ea580c" stroke-width="1.6"/>
+<polygon points="592.0,148.0 596.1,140.0 600.9,147.0" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="600.9" y="115.0" width="16.1" height="19.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="609.0" y="129.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#ea580c" text-anchor="middle" font-weight="normal">+</text>
+<rect x="715.0" y="150.0" width="110.0" height="56.0" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="770.0" y="182.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">G₃ = 0</text>
+<text x="770.0" y="228.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">结束了</text>
+</svg>
